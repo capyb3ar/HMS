@@ -1,7 +1,9 @@
 name: HMS-PROD
 
 on:
-  workflow_dispatch:   # manual lang muna, para hindi aksidenteng ma-stop ang production
+  push:
+    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   stop-iis-sites:
@@ -11,23 +13,16 @@ jobs:
       - name: Stop IIS sites
         shell: powershell
         run: |
+          $ErrorActionPreference = "Stop"
           Import-Module WebAdministration
 
-          $sites = @("HMSWebkitAPI", "ProviderPortal")
+          Write-Host "Running as: $(whoami)"
+          Write-Host "Sites in IIS:"
+          Get-Website | Select-Object Name, State | Format-Table
 
-          foreach ($name in $sites) {
+          foreach ($name in @("HMSWebkitAPI", "ProviderPortal")) {
             $site = Get-Website -Name $name
-            if (-not $site) {
-              Write-Error "Site '$name' not found in IIS"
-              exit 1
-            }
-            if ($site.State -eq "Stopped") {
-              Write-Host "$name is already stopped"
-            } else {
-              Stop-Website -Name $name
-              Write-Host "Stopped $name"
-            }
+            if ($null -eq $site) { throw "Site '$name' not found" }
+            if ($site.State -ne "Stopped") { Stop-Website -Name $name }
+            Write-Host "$name -> $((Get-Website -Name $name).State)"
           }
-
-          Get-Website | Where-Object { $sites -contains $_.Name } |
-            Select-Object Name, State | Format-Table
