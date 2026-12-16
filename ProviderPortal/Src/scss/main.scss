@@ -1,0 +1,476 @@
+:root {
+    --color-readonly: #f7f8fa;
+    --color-gull-gray: #9cacb5;
+    --color-athens-gray: #ebedf2;
+    --color-boticelli2: #9BADB4;
+    --color-grey-salt: #bfcad1;
+    --color-pastel-green: #6edf92;
+    --color-mint-tulip: #C2E9F1;
+    --color-moon-raker: #C4CEF4;
+    --color-astra: #fbe6be;
+    --color-william: #395f71;
+    --color-desert-sand: #efd3ba;
+    --color-tonys-pink: #e69191;
+    --color-casper: #ABC1D4;
+    --color-boticelli: #AFBDC3;
+    --color-shamrock: #2AD07D;
+    --color-burnt-sienna: #ED5D57;
+    --color-koromiko: #ffc36d;
+    --color-picton-blue: #2babe3;
+    --color-moon-blue: #41A1F8;
+    --color-moody-blue: #707CD2;
+    --color-ecstacy: #f7821c;
+    --color-rock-blue: #9CA6CC;
+    --color-periwinkle-gray: #AEC4E1;
+    --color-wisteria: #9770B1;
+    --color-deluge: #7070B1;
+    --color-toplogic-orange: #F3AE3D;
+    --color-saffron: #F3AE3D;
+    --color-grandis: #FFD18A;
+    --color-gossip: #d1f5b9;
+    --color-orinoco: #e0facf;
+    --color-sazerac: #fff4e2;
+    --color-waikawa-gray: #646c9a;
+    --color-tropical-blue: #c3cef7;
+    --color-jungle-green: #27BB71;
+    --color-electric-violet: #9816f4;
+    --color-midnight-blue: #003366;
+    --color-dodger-blue: #4396F8;
+    --color-whisper: #F1F1F7;
+    --color-athens-gray: #EDEDF2;
+    --color-nobel: #B5B5B5;
+    --color-prussian-blue: #002E5C;
+    --color-turquoise-blue: #4FE8D6;
+    --color-neon-carrot: #FF9433;
+    --color-cornflower-blue: #5E7AF6;
+    --color-mandy: #EA4E7B;
+    --color-amaranth: #EF2555;
+    --color-puerto-rico: #4DC3AB;
+    --color-tundora: #4C4C4C;
+    --color-brandeis-blue: #366CF3;
+}
+
+@import './core/variables';
+@import './core/buttons';
+@import './core/badge';
+@import './core/datatable';
+@import './core/input-text';
+@import './core/type';
+@import './core/mediaquery';
+
+@import './core/layout';
+@import './core/navbar';
+@import './core/sidebar';
+
+@import './core/swal';
+@import './core/modal';
+@import './core/form';
+
+@import './core/custom';
+@import './core/utils';
+
+@import './core/notifications';
+
+@media (min-width: 1025px) {
+    .kt-header {
+        box-shadow: 0;
+    }
+}
+
+.datepicker tbody tr > td.day.today {
+    background: #ffac1f !important;
+}
+
+.datepicker table tr td.today {
+    border-color: #C5221B;
+}
+
+.datepicker table tr td.disabled, .datepicker table tr td.disabled:hover {
+    color: #777777 !important;
+}
+
+.datepicker table tr td span.disabled, .datepicker table tr td span.disabled:hover {
+    color: #777777 !important;
+}
+
+table thead tr {
+    background: white !important;
+    border-color: white !important;
+}
+
+table thead tr th span {
+    color: black !important;
+    text-align: center;
+}
+
+table tbody tr:hover {
+    background: #8fd0cc !important;
+}
+
+table tbody tr td {
+    text-transform: uppercase;
+}
+
+table tbody tr td span.email-address {
+    text-transform: none;
+}
+
+.w-15 {
+    width: 15% !important;
+}
+
+.border-radius-unset {
+    border-radius: unset !important;
+}
+
+.dropdown-item {
+    color: initial;
+    text-shadow: 0px 0px 0px rgba(0, 0, 0, 0);
+}
+
+input.invalid {
+    color: #f5105d !important;
+    border: 1px solid #C5221B !important;
+}
+
+small.invalid {
+    color: #f5105d;
+    font-size: 0.7rem;
+}
+
+.form-control[readonly] {
+    background-color: #f7f8fa;
+}
+
+.form-control {
+    &:focus {
+        border-color: #026642;
+    }
+}
+
+.header-profile .header-logo p {
+    position: absolute;
+    right: 1.8vw;
+    top: 10.5vh;
+    width: auto;
+    height: auto;
+    -o-object-fit: contain;
+    object-fit: contain;
+    color: white;
+    font-size: 10px;
+}
+
+
+@media (max-width: 576px) {
+    .header-profile .header-logo p {
+        position: absolute;
+        right: 35.5vh;
+        top: 11.8vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        color: white;
+        font-size: 10px;
+    }
+
+}
+
+@media (min-width: 1399px) {
+    .header-profile .header-logo p {
+        position: absolute;
+        right: 35.5vh;
+        top: 11.8vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        color: white;
+        font-size: 10px;
+    }
+}
+
+.bootstrap-select > .dropdown-toggle.btn-light:focus, .bootstrap-select > .dropdown-toggle.btn-light.active, .bootstrap-select > .dropdown-toggle.btn-secondary:focus, .bootstrap-select > .dropdown-toggle.btn-secondary.active {
+    border-color: #e2e5ec !important;
+}
+
+.bootstrap-select.show > .dropdown-toggle.btn-light, .bootstrap-select.show > .dropdown-toggle.btn-secondary {
+    border-color: #e2e5ec !important;
+}
+
+.badge-success {
+    background-color: var(--color-shamrock) !important;
+    color: #fff;
+}
+
+.badge-payment-pickup {
+    background-color: #27BB71 !important;
+    color: #fff;
+}
+
+.badge-settled {
+    background-color: var(--color-jungle-green) !important;
+    color: #fff;
+}
+
+.badge-toplogic {
+    background-color: var(--color-toplogic-orange) !important;
+    color: #fff;
+}
+
+.badge-teal {
+    background-color: #00d6a0 !important;
+    color: #fff;
+}
+
+.badge-denied {
+    background-color: #EF2555 !important;
+    color: #fff;
+}
+
+.badge-cornflower {
+    background-color: #5E7AF6 !important;
+    color: #fff;
+}
+
+.badge-cancelled {
+    background-color: #dc3545 !important;
+    color: #fff;
+}
+
+.badge-danger {
+    background-color: var(--color-burnt-sienna) !important;
+    color: #fff;
+}
+
+.badge-deluge {
+    background-color: var(--color-deluge) !important;
+}
+
+.badge-grey-salt {
+    background-color: var(--color-grey-salt) !important;
+}
+
+.badge-picton-blue {
+    background-color: var(--color-picton-blue) !important;
+}
+
+.badge-moody-blue {
+    background-color: var(--color-moody-blue) !important;
+    color: #fff;
+}
+
+.badge-info {
+    background-color: var(--color-picton-blue) !important;
+    color: #fff;
+}
+
+.badge-pink {
+    background-color: var(--color-tonys-pink) !important;
+    color: #fff;
+}
+
+.badge-tonys-pink {
+    background-color: var(--color-tonys-pink) !important;
+    color: #fff;
+}
+
+.badge-pastel-green {
+    background-color: var(--color-pastel-green) !important;
+    color: #fff;
+}
+
+.badge-wisteria {
+    background-color: var(--color-wisteria) !important;
+    color: #fff;
+}
+
+.badge-grandis {
+    background-color: var(--color-grandis) !important;
+    color: #646c9a;
+}
+
+.badge-koromiko {
+    background-color: var(--color-koromiko) !important;
+}
+
+.image-attachment {
+    max-width: 100%;
+    max-height: 100vh;
+    margin: auto;
+}
+
+.image-attachment-container {
+    display: grid;
+    height: 100%;
+}
+
+.accordion.accordion-light .card .card-header .card-title.collapsed:after {
+    color: #646c9a;
+    content: ' \203A';
+    right: 20px;
+    position: absolute;
+    font-size: 17px;
+    top: 15px;
+    font-family: "Poppins";
+}
+
+.accordion.accordion-light .card .card-header .card-title:after {
+    position: absolute;
+    right: 20px;
+    content: ' \02C7';
+    font-size: 27px;
+    top: 15px;
+    color: rgb(100, 108, 154);
+    font-family: "Poppins";
+}
+
+.twitter-typeahead {
+    display: block !important;
+    width: 100% !important;
+}
+
+.text-gray {
+    color: #6c757d !important;
+}
+
+
+.header-profile .header-logo img {
+    position: absolute;
+    right: 4.5vw;
+    top: 3vh;
+    width: 240px;
+    height: auto;
+    object-fit: contain;
+}
+
+.header-profile .header-watermark img {
+    position: absolute;
+    right: -2vw;
+    top: -12vh;
+    width: 600px;
+    height: auto;
+    -o-object-fit: contain;
+    object-fit: contain;
+    opacity: 0.3;
+}
+
+@media (min-width: 1399px) {
+    .header-profile .header-logo img {
+        right: 12vw;
+        top: 2.5vh;
+        width: 220px;
+    }
+}
+
+.dropdown-submenu {
+    position: relative;
+}
+
+.dropdown-submenu .dropdown-toggle::after {
+    margin-top: 0.5em;
+    margin-right: .255rem;
+    margin-left: .255em;
+}
+
+.dropdown-submenu a::after {
+    transform: rotate(-90deg);
+    position: absolute;
+    right: 6px;
+    top: .8em;
+}
+
+.dropdown-submenu .dropdown-menu {
+    top: 0;
+    left: 100%;
+    margin-left: .1rem;
+    margin-right: .1rem;
+    width: fit-content;
+}
+
+.dropdown-submenu .dropdown-menu.dropdown-menu-right {
+    right: 100%;
+    left: -100%;
+}
+
+.mas-required:after {
+    content: '';
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 8px 8px 0;
+    border-color: transparent #fd397a transparent transparent;
+    z-index: 1;
+}
+
+
+.kt-datatable.kt-datatable--default > .kt-datatable__table > .kt-datatable__head .kt-datatable__row > .kt-datatable__cell,
+.kt-datatable.kt-datatable--default > .kt-datatable__table > .kt-datatable__body .kt-datatable__row > .kt-datatable__cell,
+.kt-datatable.kt-datatable--default > .kt-datatable__table > .kt-datatable__foot .kt-datatable__row > .kt-datatable__cell {
+    vertical-align: middle;
+    padding: 5px 8px;
+    font-size: 0.9rem;
+}
+
+.profile-dashboard-header {
+    color: #ffac1f !important;
+    font-weight: 600;
+    font-size: 2rem;
+    display: inline;
+    margin: 0;
+}
+
+.bottom-divider {
+    border-bottom: 1px solid #ebedf2;
+}
+
+/*.dropdown-menu.show {
+    min-width: 0;
+}*/
+
+.dashboard-landing {
+    /*content: "";
+    display: block;
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background: url(../../../Assets/Images/dashboard-bg.png) no-repeat left;
+    opacity: .6*/
+    background-image: url(../../../Assets/Images/dashboard-bg.png);
+    background-color: #cccccc;
+    height: 500px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+}
+
+.dashboard-landing-header {
+    font: normal normal bold 25px/25px Poppins;
+    letter-spacing: 0px;
+    color: #ffac1f;
+    opacity: 1;
+    font-size: 25px;
+}
+
+
+.dashboard-landing-subheader {
+    font: normal normal 28px/30px Poppins;
+    letter-spacing: 0px;
+    color: #ffac1f;
+    opacity: 1;
+    font-size: 25px;
+}
+
+.header-box-profile {
+    width: 100%;
+    height: 85px;
+    background: linear-gradient(360deg, #026642 0%, #008756 100%);
+    border-radius: 10px;
+    padding: 12px;
+    color: white;
+}
+
+

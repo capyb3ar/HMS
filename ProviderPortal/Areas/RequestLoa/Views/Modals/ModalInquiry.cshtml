@@ -1,0 +1,91 @@
+﻿<div class="modal fade" id="inquiryModal">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 500px; max-width: 500px;">
+        <div class="modal-content border-0 ">
+            <div class="modal-header py-3">
+                <p class="modal-title kt-font-lg">
+                    Member Details
+                </p>
+            </div>
+            <div class="modal-body bg-profile p-4" id="details">
+                <div class="card shadow-sm">
+                    <div class="card-body rounded">
+                        <div class="kt-widget-9__chart mt-0 p-3">
+                            <div class="row no-gutters bottom-divider pb-1 ">
+                                <div class="col-md-4">
+                                    <label>Member ID</label>
+                                </div>
+                                <div class="col-md-1 pull-right">
+                                    <label>:</label>
+                                </div>
+                                <div class="col-md-7 text-right">
+                                    <label id="lblMemberNo" class="text-right kt-font-bolder kt-font-brand"></label>
+                                </div>
+                            </div>
+                            <div class="row no-gutters bottom-divider pb-1  pt-2">
+                                <div class="col-md-4">
+                                    <label>Member Name</label>
+                                </div>
+                                <div class="col-md-1 pull-right">
+                                    <label>:</label>
+                                </div>
+                                <div class="col-md-7 text-right">
+                                    <label id="lblMemberName" class="text-right kt-font-bolder kt-font-brand"></label>
+                                </div>
+                            </div>
+                            <div class="row no-gutters bottom-divider pb-1  pt-2">
+
+                                <div class="col-md-4">
+                                    <label>Agreement No.</label>
+                                </div>
+                                <div class="col-md-1 pull-right">
+                                    <label>:</label>
+                                </div>
+                                <div class="col-md-7 text-right">
+                                    <label id="lblContractNo" class="text-right kt-font-bolder kt-font-brand"></label>
+                                </div>
+                            </div>
+                            <div class="row no-gutters bottom-divider pb-1  pt-2">
+                                <div class="col-md-4">
+                                    <label>Company Name</label>
+                                </div>
+                                <div class="col-md-1 pull-right">
+                                    <label>:</label>
+                                </div>
+                                <div class="col-md-7 text-right">
+                                    <label id="lblCompanyName" class="text-right kt-font-bolder kt-font-brand"></label>
+                                </div>
+                            </div>
+                            @*<div class="row no-gutters bottom-divider pb-1  pt-2">
+                                <div class="col-md-4">
+                                    <label>Period Covered</label>
+                                </div>
+                                <div class="col-md-1 pull-right">
+                                    <label>:</label>
+                                </div>
+                                <div class="col-md-7 text-right">
+                                    <label id="lblPeriodCovered" class="text-right kt-font-bolder kt-font-brand"></label>
+                                </div>
+                            </div>*@
+                            <div class="row no-gutters bottom-divider pb-1  pt-2">
+                                <div class="col-md-4 ">
+                                    <label>Member Status</label>
+                                </div>
+                                <div class="col-md-1  pull-right">
+                                    <label>:</label>
+                                </div>
+                                <div class="col-md-7 text-right">
+                                    <label id="lblMemberStatus" class="text-right kt-font-bolder kt-font-brand"></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer py-2 justify-content-between">
+                <button type="button" id="btnCancel" data-dismiss="modal" class="btn btn-secondary btn-sm" tabindex="0">Close</button>
+                <button type="button" class="btn btn-save btn-sm" id="btnRequestLoa" value="2">Create an LOA request for this Member</button>
+            </div>
+        </div>
+    </div>
+</div>

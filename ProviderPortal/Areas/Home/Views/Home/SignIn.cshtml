@@ -1,0 +1,250 @@
+﻿@{
+    ViewBag.Title = "Sign In - " + @System.Configuration.ConfigurationManager.AppSettings["projectname"];
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, shrink-to-fit=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+    <title>@ViewBag.Title</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Keen Styles -->
+    <link href="~/Assets/Keen/vendors/keen.bundle.css" rel="stylesheet" />
+    <link href="~/Assets/Keen/css/style.bundle.css" rel="stylesheet" />
+    <link href="~/Assets/Keen/css/skins/header/navy.css" rel="stylesheet" />
+
+    <!-- Custom Global Styles -->
+    <link href="~/Content/Css/main.css?v=@System.Configuration.ConfigurationManager.AppSettings["version"]" rel="stylesheet" />
+
+    <link href="~/Content/Css/signin.css" rel="stylesheet" />
+
+    <!-- Preload Resource -->
+    <link rel="preload" href="~/Assets/Keen/vendors/keen.bundle.js" as="script">
+    <link rel="preload" href="~/Assets/Keen/css/style.bundle.css" as="style">
+    <link rel="preload" href="@Html.Raw("/Assets/Keen/vendors/fonts/@fortawesome/fa-solid-900.woff2")" as="font">
+    <link rel="preload" href="@Html.Raw("/Assets/Keen/vendors/fonts/line-awesome/line-awesome.woff2")" as="font">
+    <link rel="preload" href="@Html.Raw("/Assets/Keen/vendors/fonts/flaticon2/Flaticon2.woff")" as="font">
+
+</head>
+
+
+
+<body class="bg-white">
+    <div class="grid ">
+        <header class="header px-4 px-md-5 d-flex justify-content-between bg-primary">
+            <div class="header_logo_s pr-3 ">
+                <img src="~/Assets/SignIn/Images/logo_tcc_white.png" alt="Toplogic Consulting Corporation" />
+            </div>
+            <div>
+                <img style="width: 80px" src="~/Assets/Images/mhi-logo.png" />
+            </div>
+            <div>
+                @*<small class="d-block text-right footer-container">
+                    Powered by TOPLOGIC CONSULTING CORPORATION. Allrights reserved.<br />
+                    All trademarks are property of their respective owners in the PH and other countries.
+                </small>*@
+            </div>
+            @*<h3 class="header_title">MAS Sales Portal</h3>*@
+        </header>
+
+        <main class="landing position-relative">
+            <div class="row no-gutters h-100">
+
+                <div class="col-lg-8 col-md-6 d-none d-md-block order-1">
+                    <div class="landing_image h-100">
+                        @*<img src="~/Assets/SignIn/Images/img_landing.png" alt="" />*@
+                    </div>
+
+                    <div class="p-3" style="position: absolute; bottom: 0; right: 0;">
+                        <small class="d-block text-right footer-container">
+                            Powered by TOPLOGIC CONSULTING CORPORATION. Allrights reserved.<br />
+                            All trademarks are property of their respective owners in the PH and other countries.
+                        </small>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-12 order-0 pl-0 landing_left-panel">
+                    @*<div id="landingContainer" class="landing_container h-100" style="display:none;">*@
+                    <div id="landingContainer" class="landing_container h-100 ">
+                        <img style="width: 280px; z-index: -1; position: absolute; opacity: 0.2; top: 240px; left: 50px" src="~/Assets/Images/signin-left-image-1.png" />
+
+                        <div class="landing_wrapper ml-lg-4">
+                            <div class="mb-4 d-none">
+                                <a class="kt-font-brand kt-font-bold kt-font-md d-inline-block mr-3">Login</a>
+                                <a class="kt-font-secondary kt-font-bold kt-font-md d-inline-block mr-3">Sign Up</a>
+                            </div>
+                            @*<div class="row">
+                                <div class="col-12 text-center">
+                                    <img class="w-30" src="~/Assets/Images/signin-logo.png" />
+                                </div>
+                            </div>*@
+                            <div class="row">
+                                <div class="col-12 pl-1 pb-3 d-flex align-items-center ">
+                                    <img style="width: 60px" src="~/Assets/SignIn/Images/signin-main-logo.png" />
+                                    <div class="ml-3">
+                                        <h5 class="m-0 fw-bold">HMS PROVIDER NETWORK <br /> PORTAL SYSTEM</h5>
+                                        <small>Powered by HealthClaims Management System</small>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <h1 class="landing_header mt-3 kt-font-bolder" id="landingHeader">Welcome!</h1>
+                            <h5 class="landing_subheader text-muted kt-font-regular">Sign-in below to get started</h5>
+
+                            <form class="landing_form" id="formSignIn">
+                                <div>
+                                    <label class="text-muted">Username</label>
+                                    <input id="txtUsername" type="text" class="form-control" />
+                                </div>
+                                <div class="mt-4">
+                                    <label class="text-muted">Password</label>
+                                    <div class="password" id="divPassContainer">
+                                        <input id="txtPassword" type="password" class="form-control password_input" autocomplete="off" />
+                                        <span class="password_toggler"><i class="fa fa-eye open"></i> <i class="fa fa-eye-slash hide" style="display:none"></i></span>
+
+                                    </div>
+                                </div>
+
+                                <div class="mt-3">
+                                    <a href="#forgotPasswordModal" data-toggle="modal" class="kt-font-brand ">Forgot Password?</a>
+                                </div>
+
+                                <div class="mt-4 w-100 d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <button type="button" data-target="#registerModal" data-toggle="modal" class="btn btn-sm btn-brand">REGISTER</button>
+                                    </div>
+                                    <button id="btnSignIn" type="button" class="btn btn-brand btn-sign-in btn-elevate px-5 px-md-0">
+                                        <span class="d-md-none">Log In</span>
+                                        <span class="d-none d-md-block"><i class="la la-arrow-right"></i></span>
+                                    </button>
+                                </div>
+
+                            </form>
+
+
+
+                        </div>
+
+                        <small class="d-block text-center footer-container">
+                            @*Powered by TOPLOGIC CONSULTING CORPORATION. Allrights reserved.<br />
+                            All trademarks are property of their respective owners in the PH and other countries.
+                            <br />*@
+                            @System.Configuration.ConfigurationManager.AppSettings["version"]
+                        </small>
+
+                    </div>
+                </div>
+            </div>
+
+
+
+        </main>
+
+
+    </div>
+
+    <!--<div class="col-12 order-0 landing_image1">
+        <div id="landingContainer" class="landing_container h-100">
+            <div class="top-banner p-4">
+                <div class="row">
+                    <div class="col-6 vertical-center">
+                        <div class="d-inline-block">
+                            <img class="w-30 pr-3" style="float:left" src="~/Assets/Images/signin-header-icon.png" />-->
+    @*<span class="w-30"><span class="kt-font-bolder kt-font-md">Insular Health Care </span><br />Provider Network</span>*@
+    <!--</div>
+            </div>
+            <div class="col-6 text-right">
+                <h6 class="mb-0">Google Chrome</h6>
+                <small>Recommended browser of MAS</small>
+            </div>
+        </div>
+    </div>
+    <div class="landing_wrapper">
+        <div class="row">
+            <div class="col-md-6 col-sm-12 landing_left-panel">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <img class="w-30" src="~/Assets/Images/signin-logo.png" />
+                    </div>
+                </div>
+                <div class="row mt-5">
+                    <div class="col-12">
+                        <img style="width: 260px" src="~/Assets/Images/signin-landing-page-captioned.png" />
+                    </div>
+                </div>
+                <form class="landing_form" id="formSignIn">
+                    <div class="row">
+                        <div class="col-12">
+                            <input id="txtUsername" type="text" placeholder="Username" class="form-control form-control-sign-in" />
+                        </div>
+
+                        <div class="col-12 mt-0">
+                            <div class="password" id="divPassContainer">
+                                <input id="txtPassword" type="password" placeholder="Password" class="form-control form-control-sign-in password_input" autocomplete="off" />
+                                <span class="password_toggler"><i class="fa fa-eye open"></i> <i class="fa fa-eye-slash hide" style="display:none"></i></span>
+                            </div>
+                        </div>
+                        <div class="col-6 mt-3">-->
+    @*<label class="kt-checkbox kt-checkbox--solid kt-checkbox--success sm kt-font-md">
+            <input type="checkbox">
+            Remember Me <span></span>
+        </label>*@
+    <!--</div>
+                                <div class="col-6 mt-3 text-right">
+                                    <a href="#forgotPasswordModal" data-toggle="modal" class="sm kt-font-md kt-font-success border-bottom-1">Forgot Password?</a>
+                                </div>
+                                <div class="col-6 mt-5">
+                                    <button type="button" data-target="#registerModal" data-toggle="modal" class="btn btn-sm btn-login w-50">REGISTER</button>
+                                </div>
+                                <div class="col-6 mt-5 text-right">
+                                    <button type="button" id="btnSignIn" class="btn btn-sm btn-login w-50"><i class="la la-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <p class="signin-footer">
+                Powered by TopLogic Consulting Corporation. All rights reserved.
+                <br />
+                All trademarks are property of their respective owners in Philippines and other countries.
+                <br />
+                @System.Configuration.ConfigurationManager.AppSettings["version"]
+            </p>
+        </div>
+    </div>-->
+
+
+
+    @Html.Partial("~/Areas/Home/Views/Home/ActivationModal.cshtml")
+    @Html.Partial("~/Areas/Home/Views/Home/ForgotPasswordModal.cshtml")
+    @Html.Partial("~/Areas/Home/Views/Home/RegisterModal.cshtml")
+    @Html.Partial("~/Areas/Home/Views/Home/RegisterNonDoctorModal.cshtml")
+    @Html.Partial("~/Areas/Home/Views/Home/ModalOtpVerify.cshtml")
+
+    <script defer src="~/Assets/Keen/js/moment.min.js?v=@System.Configuration.ConfigurationManager.AppSettings["version"]"></script>
+    <script defer src="~/Assets/Keen/js/purify.min.js?v=@System.Configuration.ConfigurationManager.AppSettings["version"]"></script>
+    <script defer src="~/Assets/Keen/js/handlebars.min.js?v=@System.Configuration.ConfigurationManager.AppSettings["version"]"></script>
+    <script defer src="~/Assets/Keen/js/user.ktappoptions.js?v=@System.Configuration.ConfigurationManager.AppSettings["version"]"></script>
+    <script defer src="~/Assets/Keen/vendors/keen.bundle.js?v=@System.Configuration.ConfigurationManager.AppSettings["version"]"></script>
+    <script defer src="~/Assets/Keen/js/scripts.bundle.js?v=@System.Configuration.ConfigurationManager.AppSettings["version"]"></script>
+    <script defer src="~/Scripts/jquery.validate.js?v=@System.Configuration.ConfigurationManager.AppSettings["version"]"></script>
+    <script defer src="~/Areas/Framework/Scripts/Helpers/ui-interface.js?v=@System.Configuration.ConfigurationManager.AppSettings["version"]"></script>
+    <script defer src="~/Areas/Framework/Scripts/Helpers/utility.js?v=@System.Configuration.ConfigurationManager.AppSettings["version"]"></script>
+    <script defer src="~/Areas/Home/Scripts/custom-validations.js?v=@System.Configuration.ConfigurationManager.AppSettings["version"]"></script>
+
+    @if (HttpContext.Current.IsDebuggingEnabled)
+    {
+        <script defer src="~/Areas/Home/Scripts/sign-in.js"></script>
+    }
+    else
+    {
+        <script defer src="~/Areas/Home/Scripts/signin.min.js?v=@System.Configuration.ConfigurationManager.AppSettings["version"]"></script>
+    }
+</body>
+</html>

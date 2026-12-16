@@ -1,0 +1,45 @@
+﻿<div class="modal fade" id="allAnnouncementModal">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header py-2">
+                <h5 id="txtAnnouncementTitle" class="modal-title">Announcements</h5>
+            </div>
+            <div class="k-portlet mb-0">
+                <div class="k-portlet__body p-3">
+                    <div class="row" id="dtFilter">
+                        <div class="form-group form-group-md col-lg-10 mb-0">
+                            <div class="input-group input-group-sm" id="dateEffectivityRange">
+                                <input type="text" class="form-control k-input effectivity-range text-center" placeholder="From" data-col-index="0" id="dateAnnounceFrom" autocomplete="off"
+                                       data-inputmask="'alias': 'datetime','inputFormat': 'mm/dd/yyyy'" tabindex="0">
+                                <div class="input-group-append">
+                                    <span class="input-group-text"><i class="la la-ellipsis-h"></i></span>
+                                </div>
+                                <input type="text" class="form-control k-input effectivity-range text-center" placeholder="To" data-col-index="0" id="dateAnnounceTo" autocomplete="off"
+                                       data-inputmask="'alias': 'datetime','inputFormat': 'mm/dd/yyyy'" tabindex="0">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="announcements" class="k-scroll mt-4 pl-2 pr-3" data-scroll="true" data-mobile-height="250" style="height: 70vh; overflow:hidden !important; padding:0px 20px 20px 20px;">
+                        <div class="k-timeline">
+                            <div id="listAnnouncementWeek">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer p-3">
+                <div class="mr-auto">
+                    <a href="#" id="btnCloseAnnouncementModal" class="btn btn-secondary" data-dismiss="modal">Close</a>
+                </div>
+                <div class="k-portlet__foot--no-border p-0">
+                    <div class="float-right ml-2">
+                        <div class="k-widget-13__toolbar" data-toggle="tooltip" title="Add Announcement"> <a href="#createDashboardAnnouncementModal" id="btnCreateAnnouncement" data-announcement-detno="0" data-toggle="modal" class="btn btn-sm btn-primary" data-placement="top"><i class="flaticon2-writing p-0"></i></a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

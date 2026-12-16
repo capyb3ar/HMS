@@ -1,0 +1,86 @@
+﻿<div class="modal fade" id="createUpdateContactModal" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 500px; max-width: 500px;">
+        <div class="modal-content">
+            <div class="modal-header py-3">
+                <p class="modal-title kt-font-lg">
+                    Creating Contact Information
+                </p>
+            </div>
+            <div class="modal-body p-4 mas-form">
+                <form class="mas-form" method="post" action="/globals/global-features/save-bank-details" id="frmCreateUpdateContact">
+                    <div class="card shadow-sm">
+                        <div class="card-body rounded">
+                            <div class="row no-gutters align-items-center mb-1">
+                                <div class="col-lg-4 col-sm-12 mb-0">
+                                    <div class="row no-gutters">
+                                        <label class="col-9 p-0 m-0">
+                                            Mobile No.
+                                            <span class="text-danger d-none" data-toggle="tooltip" data-placement="top" title="" data-original-title="This field is required.">*</span>
+                                        </label>
+                                        <span class="col-2 py-0 pl-4  m-0 pull-right">:</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-8 col-sm-12 mb-0 mas-required">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control form-control-sm text-uppercase" name="mobileno" id="txtMobileNo" autocomplete="off" />
+                                        <div class="input-group-append qc-button">
+                                            <span class="input-group-text"> <i class="la la-mobile"></i> </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row no-gutters align-items-center mb-1">
+                                <div class="col-lg-4 col-sm-12 mb-0">
+                                    <div class="row no-gutters">
+                                        <label class="col-9 p-0 m-0">
+                                            Email Address
+                                            <span class="text-danger d-none" data-toggle="tooltip" data-placement="top" title="" data-original-title="This field is required.">*</span>
+                                        </label>
+                                        <span class="col-2 py-0 pl-4  m-0 pull-right">:</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-8 col-sm-12 mb-0 mas-required">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control form-control-sm text-uppercase" name="emailaddress" id="txtEmailAddress" autocomplete="off" />
+                                        <div class="input-group-append qc-button">
+                                            <span class="input-group-text"> <i class="la la-envelope"></i> </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row no-gutters align-items-center mb-1">
+                                <div class="col-lg-4 col-sm-12 mb-0">
+                                    <div class="row no-gutters">
+                                        <label class="col-9 p-0 m-0">
+                                            Default
+                                            <span class="text-danger d-none" data-toggle="tooltip" data-placement="top" title="" data-original-title="This field is required.">*</span>
+                                        </label>
+                                        <span class="col-2 py-0 pl-4  m-0 pull-right">:</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-8 col-sm-12 mb-0">
+                                    <div class="input-group">
+                                        <span class="kt-switch k-switch--icon k-switch--metal k-switch--sm mr-1 d-flex">
+                                            <label class="mb-0">
+                                                <input type="checkbox" name="isdefault" id="chkIsDefault">
+                                                <span></span>
+                                            </label>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer py-2 justify-content-between">
+                <button type="button" id="btnCancel" data-dismiss="modal" class="btn btn-secondary btn-sm" tabindex="0">Cancel</button>
+                <button type="button" class="btn btn-save btn-sm" id="btnSave" value="2"><i class="la la-save"></i>Save (F8)</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+

@@ -1,0 +1,317 @@
+﻿@model TccProviderNetwork.Areas.LoaInquiry.Models.LoaInquiryReportsModel.LoaReport
+@using TccProviderNetwork.Helpers
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@Model.loano - LOA Diagnostic Workup</title>
+
+    @if (HttpContext.Current.IsDebuggingEnabled == true)
+    {
+        <link href="~/Content/bootstrap.css" rel="stylesheet" />
+        <link href="~/Areas/LoaInquiry/Css/reports/loa-diagnostic-workup.css" rel="stylesheet" />
+    }
+    else
+    {
+        <link href="@Server.MapPath("~/Content/bootstrap.css")" rel="stylesheet" />
+        <link rel="stylesheet" href="@Server.MapPath("~/Areas/LoaInquiry/Css/reports/loa-diagnostic-workup.css")">
+    }
+
+</head>
+<body>
+
+    @*@if (ProdHelper.IsDemo())
+        {
+            <table class="w-100">
+                <tr>
+                    <td width="300" valign="bottom">
+                        <img height="67" width="300" src="@Html.Raw(Server.MapPath("~/Assets/reports/tcc-email-logo.png"))" />
+                    </td>
+                </tr>
+            </table>
+        }
+        else
+        {
+            <table class="w-100">
+                <tr>
+                    <td width="300" valign="bottom">
+                        <img style="width: 300px; height: auto;" src="@Html.Raw(Server.MapPath("~/Assets/reports/insular-colored-eagle.jpg"))" />
+                        <p class="pl-2 mb-0">A Subsidiary of The Insular Life Assurance Company, Ltd.</p>
+                    </td>
+                </tr>
+            </table>
+        }*@
+
+    @*<table class="w-100">
+            <tr>
+                <td width="300" valign="bottom">
+                    <img style="width: 300px; height: auto;" src="@Html.Raw(Server.MapPath("~/Assets/reports/insular-colored-eagle.jpg"))" />
+                    <p class="pl-2 mb-0">A Subsidiary of The Insular Life Assurance Company, Ltd.</p>
+                </td>
+            </tr>
+        </table>*@
+
+    <table class="w-100" style="margin-bottom:30px !important;">
+        <tr>
+            <td width="150" valign="bottom">
+                <img style="width: 250px; height: auto;" src="@Html.Raw(Server.MapPath("~/Assets/Images/federal-life.png"))" />
+            </td>
+            <td width="450" valign="top" style="text-align: right !important; padding-top: 20px !important; padding-right: 15px !important;">
+                <small class="d-block">9th Floor, One Griffinstone Building, Commerce Avenue, corner Spectrum Midway</small>
+                <small class="d-block">Filinvest Corporate City, ALabang Muntinlupa</small>
+                <small class="d-block">E-mail: customercare@federallife.com.ph Web: http://www.federallifeinsurance.com.ph</small>
+            </td>
+        </tr>
+    </table>
+
+    <h6 class="text-center my-3">REQUEST FOR DIAGNOSTIC WORK-UP</h6>
+
+    <table class="w-100 ">
+        <tr>
+            <th class="" width="8">
+                <span class="colon-after  ">
+                    TO
+                </span>
+            </th>
+            <td class=" report-input" width="150">
+                <p class="border-bottom-1 mx-2">
+                    @Model.providername
+                </p>
+            </td>
+            <td class="  report-input" width="150">
+                <p class="border-bottom-1 mx-2">
+                    @Model.membername
+                </p>
+            </td>
+            <td class=" report-input" width="150">
+                <p class="border-bottom-1 mx-2">
+                    @Html.Raw(DateTime.Parse(Model.birthdate).ToString("MM/dd/yyyy") == "01/01/1900" ? "Not Specified" : DateTime.Parse(Model.birthdate).ToString("MM/dd/yyyy")) &nbsp;&nbsp;/&nbsp;&nbsp;@Html.Raw(DateTime.Parse(Model.birthdate).ToString("MM/dd/yyyy") == "01/01/1900" ? "Not Specified" : Model.age.ToString()) &nbsp;&nbsp;/&nbsp;&nbsp;@Html.Raw(Model.gender)
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <td valign="top">
+                <small class="d-block text-center">&nbsp;</small>
+            </td>
+            <td valign="top">
+                <small class="d-block text-center">Name of Hospital/Lab</small>
+            </td>
+            <td valign="top">
+                <small class="d-block text-center">Patient's Name</small>
+            </td>
+            <td valign="top">
+                <small class="d-block text-center">Birthdate/Age/Sex</small>
+            </td>
+        </tr>
+        <tr>
+            <th class="" width="8">
+                <span class="colon-after  ">
+                    FROM
+                </span>
+            </th>
+            <td class=" report-input" width="150">
+                <p class="border-bottom-1 mx-2">
+                    @Model.doctorname
+                </p>
+            </td>
+            <td class="  report-input" width="150">
+                <p class="border-bottom-1 mx-2">
+                    @Model.memberno
+                </p>
+            </td>
+            <td class=" report-input" width="150">
+                <p class="border-bottom-1 mx-2">
+                    @Html.Raw(DateTime.Parse(Model.expiry).ToString("MM/dd/yyyy") == "01/01/1900" ? "Not Specified" : DateTime.Parse(Model.expiry).ToString("MM/dd/yyyy"))
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <td valign="top">
+                <small class="d-block text-center">&nbsp;</small>
+            </td>
+            <td valign="top">
+                <small class="d-block text-center">Requesting Physician</small>
+            </td>
+            <td valign="top">
+                <small class="d-block text-center">Membership Card No.</small>
+            </td>
+            <td valign="top">
+                <small class="d-block text-center">Expiration Date</small>
+            </td>
+        </tr>
+        @*<tr>
+                <th class="w-20">
+                    <span class="colon-after  ">
+                        FROM
+                    </span>
+                </th>
+                <td class="w-70  report-input">
+                    age / gender
+                </td>
+            </tr>*@
+
+    </table>
+
+    <table class="w-100 mt-3">
+        <tr>
+            <th class="w-10">
+                <span class="colon-after  ">
+                    DIAGNOSIS
+                </span>
+            </th>
+            <td class=" w-90 report-input">
+                <p class="border-bottom-1 mx-2">
+                    @Model.diagnosis
+                </p>
+            </td>
+
+        </tr>
+    </table>
+
+    <table class="w-100 mt-3">
+        <tr>
+            <th class="w-40">
+                Examination Desired:
+            </th>
+            <td class="w-30">
+                <label class="k-checkbox k-checkbox--info position-relative w-100">
+                    <input type="checkbox" @Html.Raw(Model.philhealth.ToUpper() == "REQUIRED" ? "checked" : "")> PHIC Required
+                    <span></span>
+                </label>
+
+            </td>
+            <td class="w-30">
+                <label class="k-checkbox k-checkbox--info position-relative w-100">
+                    <input type="checkbox" @Html.Raw(Model.philhealth.ToUpper() == "OPTIONAL" ? "checked" : "")> PHIC Optional
+                    <span></span>
+                </label>
+            </td>
+
+        </tr>
+    </table>
+
+    <table class="w-100 mt-4">
+        <tr>
+            <th class=" w-50">&nbsp;</th>
+            <th class=" w-50">Remarks / Endorsements :</th>
+        </tr>
+        <tr>
+            <td class="w-40 p-1">
+                <div class="w-100 position-relative">
+                    <table class="w-100">
+                        <!--  48 character per line  -->
+                        <tr>
+                            <td class="border-bottom-1  report-input">
+                                &nbsp;
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="border-bottom-1">
+                                &nbsp;
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="border-bottom-1">
+                                &nbsp;
+                            </td>
+                        </tr>
+                    </table>
+                    <p class="position-absolute w-100" style="top:0; line-height: 19px">
+                        @Model.procedures
+                    </p>
+                </div>
+            </td>
+            <td class="w-60 p-1">
+                <div class="w-100 position-relative">
+                    <table class="w-100">
+                        <tr>
+                            <td class="border-bottom-1">
+                                &nbsp;
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="border-bottom-1">
+                                &nbsp;
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="border-bottom-1">
+                                &nbsp;
+                            </td>
+                        </tr>
+                    </table>
+                    <p class="position-absolute w-100" style="top:0;">
+                        @Model.remarks
+                    </p>
+                </div>
+
+
+
+            </td>
+        </tr>
+
+    </table>
+
+    <table class="w-100 mt-4">
+        <tr>
+            <td class="w-50">
+                &nbsp;
+            </td>
+            <td class="w-50">
+                <small><i>Please fill up forms completely and legibly to facilitate payment. Kindly submit within 60 days from date of availment. Thank you.</i></small>
+            </td>
+        </tr>
+    </table>
+
+    <table class="w-100 mt-4">
+        <tr>
+            <td class="w-40">
+                <table class="w-100">
+                    <tr>
+                        <td class="w-30"><small>Approval Code:</small></td>
+                        <td class="w-70">
+                            <p class="mb-0 ml-1 border-bottom-1 report-input">
+                                <small> @Model.loano</small>
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="w-30"><small>Date Approved:</small></td>
+                        <td class="w-70">
+                            <p class="mb-0 ml-1 border-bottom-1 report-input">
+                                <small>@Html.Raw(DateTime.Parse(Model.dateapproved).ToString("MM/dd/yyyy")) </small>
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="w-30"><small>Valid Until:</small></td>
+                        <td class="w-70">
+                            <p class="mb-0 ml-1 border-bottom-1 report-input">
+                                <small>@Html.Raw(DateTime.Parse(Model.datedue).ToString("MM/dd/yyyy"))</small>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+            <td class="w-10">
+                &nbsp;
+            </td>
+            <td class="w-50" valign="bottom">
+                <div class="mr-5">
+                    <p class="border-bottom-1 report-input text-center">
+                        @Model.doctorname
+                    </p>
+                    <small class="d-block">Printed Name & Signature of Requesting Physician</small>
+                </div>
+            </td>
+        </tr>
+
+    </table>
+
+</body>
+</html>

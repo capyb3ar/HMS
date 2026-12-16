@@ -1,0 +1,42 @@
+﻿<div class="modal fade formModal" id="createDashboardAnnouncementModal" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content border-0">
+            <div class="modal-header py-2">
+                <h1 class="modal-title">
+                    Posting Announcement
+                </h1>
+                <button href="#" id="btnCancel" data-toggle="modal" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+                <form class="mas-form" method="post" id="frmSaveAnnouncement">
+                    <div class="k-portlet mb-0">
+                        <div class="modal-body p-0">
+                            <div class="k-portlet__body k-portlet__body p-3 card-shadow" id="details">
+                                <div class="form-group mb-0 row m-2">
+                                    <div class="col-12 p-0">
+                                        <input id="txtDetno" type="hidden" name="detno" />
+                                        <div class="input-group input-group-sm">
+                                            <textarea name="announcement" autocomplete="off" class="form-control-plaintext form-control form-control-sm search-input-custom no-resize form-control-custom-bg rounded"
+                                                      cols="20" id="txtMessage" maxlength="240" placeholder="Enter your message here" rows="6" style="padding-right: 4.6rem !important; z-index:0;"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="p-0" style="display: flex; position: absolute; top: 50%; right: 2%; transform: translate(-50%, -50%);">
+                                        <div class="k-form__group k-form__group--inline float-right" data-toggle="tooltip" data-placement="top" data-trigger="hover" data-original-title="Save Announcement">
+                                            <button type="submit" id="btnSubmit" class="btn btn-label-success btn-circle btn-icon m-0 mr-3"><i class="flaticon2-paperplane" style="font-size: 2rem !important;"></i></button>
+                                        </div>
+                                        <div class="k-form__group k-form__group--inline float-right" data-toggle="tooltip" data-placement="top" data-trigger="hover" data-original-title="Remove">
+                                            <button type="button" id="btnRemove" class="btn btn-label-danger btn-circle btn-icon d-none mr-0"><i class="fa fa-trash"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+</div>
+    </div>
+</div>
+
+
+

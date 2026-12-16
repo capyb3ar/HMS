@@ -1,0 +1,149 @@
+﻿@model TccProviderNetwork.Areas.Home.Models.AuthModel.UserLoggedIn
+
+@{
+    var cacheVer = System.Configuration.ConfigurationManager.AppSettings["version"];
+    bool isDebug = HttpContext.Current.IsDebuggingEnabled;
+    string projectName = System.Configuration.ConfigurationManager.AppSettings["projectname"];
+
+    if (Session["showListOfAccounts"] == null) {
+        Session["showListOfAccounts"] = 1;
+    } else {
+        Session["showListOfAccounts"] = Convert.ToInt32(Session["showListOfAccounts"]);
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="description" content="Generali Networks">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, shrinkt-to-fit=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="version" data-content="@Html.Raw(cacheVer)" data-projectname="@Html.Raw(projectName)" data-isdebug="@Html.Raw(isDebug)">
+    <meta name="userinfo" data-user="@Model.json" data-showlistofaccounts="@Session["showListOfAccounts"]" data-fullname="@Model.fullname" data-username="@Model.username" data-no="@Model.subscriptionno" data-profile="@Model.profileurl" data-usertype="@Model.usertype" data-doctorcode="@Model.doctorcode" data-doctorname="@Model.doctorname" data-providercode="@Model.providercode" />
+
+    <title>@ViewBag.Title</title>
+
+
+
+    <!--begin::Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,600,700&amp;lang=en" />
+    <!--end::Fonts -->
+    <!-- Keen Styles -->
+    <link href="~/Assets/Keen/vendors/keen.bundle.css" rel="stylesheet" />
+    <link href="~/Assets/Keen/css/style.bundle.css" rel="stylesheet" />
+    <link href="~/Assets/Keen/css/skins/header/navy.css" rel="stylesheet" />
+
+
+
+    <!-- Vendor Styles -->
+    @* Bundle URL with our own version: the auto ?v= content hash is random Base64 and can trip the OCI WAF *@
+    <link href="@BundleTable.Bundles.ResolveBundleUrl("~/bundles/css/vendors", false)?v=@Html.Raw(cacheVer)" rel="stylesheet" />
+
+    <!-- Custom Global Styles -->
+    <link href="~/Content/Css/site.css?v=@System.Configuration.ConfigurationManager.AppSettings["version"]" rel="stylesheet" />
+    <link href="~/Content/Css/main.css?v=@System.Configuration.ConfigurationManager.AppSettings["version"]" rel="stylesheet" />
+
+
+
+
+    <!-- Custom Page Styles -->
+    @RenderSection("styles", required: false)
+
+</head>
+<body class="bg-ecruwhite kt-page--fixed kt-header--minimize-menu kt-subheader--enabled kt-subheader--transparent kt-page--loading layout-container">
+    <!-- begin:: Page -->
+    <!-- begin:: Header Mobile -->
+    <!-- end:: Header Mobile -->
+    <div class="kt-grid kt-grid--hor kt-grid--root">
+        <div class="kt-grid__item kt-grid__item--fluid kt-grid kt-grid--ver kt-page">
+            <div class="kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor kt-wrapper" id="k_wrapper">
+                <!-- begin:: Subheader -->
+                @Html.Partial("~/Areas/LayoutPartials/_HeaderProfile.cshtml")
+                @Html.AntiForgeryToken();
+                <!-- end:: Subheader -->
+                <!-- begin:: Content -->
+                <div class="container-fluid content-body">
+                    <div class="row no-gutter justify-content-center">
+                        <div class="col-md-12 col-xl-10">
+                            @RenderBody()
+                        </div>
+                    </div>
+                </div>
+                <!-- begin:: Content -->
+                <!-- begin:: Footer -->
+                @*<div class="w-100 kt-font-brand text-center pb-4" id="k_footer">
+                        <small>
+                            Powered by TOPLOGIC CONSULTING CORPORATION. All rights reserved.<br />
+                            All trademarks are property of their respective owners in the PH and other countries.
+                        </small>
+                    </div>*@
+                <!-- end:: Footer -->
+            </div>
+        </div>
+    </div>
+    <!-- end:: Page -->
+    <!-- begin:: Side Bar -->
+    @Html.Partial("~/Areas/LayoutPartials/_SideBar.cshtml")
+    <!-- end:: Side Bar -->
+
+    @RenderSection("modals", required: false)
+
+    <!-- end:: Global Modals -->
+    @Html.Partial("~/Areas/RequestLoa/Views/Modals/ModalRequestLoaProfile.cshtml")
+    @Html.Partial("~/Areas/RequestLoa/Views/Modals/ModalRequestLoaProfileAddImage.cshtml")
+
+    @Html.Partial("~/Areas/RequestLoa/Views/Modals/ModalCreateRequestLoaAttachmentLedger.cshtml")
+    @Html.Partial("~/Areas/RequestLoa/Views/Modals/ModalRequestLOAProfileViewImage.cshtml")
+    @Html.Partial("~/Areas/RequestLoa/Views/Modals/ModalMemberEligibility.cshtml")
+    @Html.Partial("~/Areas/RequestLoa/Views/Modals/ModalCreateRequestLoa.cshtml")
+    @Html.Partial("~/Areas/RequestLoa/Views/Modals/ModalCreateRequestLoaOtherProcedures.cshtml")
+    @Html.Partial("~/Areas/RequestLoa/Views/Modals/ModalCreateRequestLoaProcedures.cshtml")
+    @Html.Partial("~/Areas/RequestLoa/Views/Modals/ModalCreateRequestLoaAttachment.cshtml")
+    @Html.Partial("~/Areas/LoaInquiry/Views/Modals/ModalLoaInquiryProfile.cshtml")
+    @Html.Partial("~/Areas/RequestLoa/Views/Modals/ModalInquiry.cshtml")
+    @*@Html.Partial("~/Areas/Soa/Views/Modals/ModalCreateUpdateSoa.cshtml")*@
+    @*@Html.Partial("~/Areas/Soa/Views/Modals/ModalSoaAttachment.cshtml")*@
+    @*@Html.Partial("~/Areas/Soa/Views/Modals/ModalCreateSoaAttachment.cshtml")*@
+    @*@Html.Partial("~/Areas/Soa/Views/Modals/ModalSOAAttachment.cshtml")
+        @Html.Partial("~/Areas/Soa/Views/Modals/ModalSOAChat.cshtml")*@
+    @Html.Partial("~/Areas/Globals/Views/Modals/ModalListOfHospitals.cshtml")
+    @Html.Partial("~/Areas/Framework/Views/Shared/SessionTimeoutModal.cshtml")
+
+    <script defer src="~/Assets/Keen/js/moment.min.js"></script>
+    <script defer src="~/Assets/Keen/js/purify.min.js"></script>
+    <script defer src="~/Assets/Keen/js/handlebars.min.js"></script>
+    <script defer src="~/Assets/Keen/js/user.ktappoptions.js"></script>
+    <script defer src="~/Assets/Keen/vendors/keen.bundle.js"></script>
+    <script defer src="@BundleTable.Bundles.ResolveBundleUrl("~/bundles/js/vendors", false)?v=@Html.Raw(cacheVer)"></script>
+    <script defer src="~/signalr/hubs?v=@Html.Raw(cacheVer)"></script>
+
+    @if (HttpContext.Current.IsDebuggingEnabled)
+    {
+        <script defer src="~/Areas/Framework/Scripts/Helpers/input-masks.js"></script>
+        <script defer src="~/Areas/Framework/Scripts/Helpers/utility.js"></script>
+        <script defer src="~/Areas/Framework/Scripts/Helpers/form-utility.js"></script>
+        <script defer src="~/Areas/Framework/Scripts/Helpers/text-utility.js"></script>
+        <script defer src="~/Areas/Framework/Scripts/Helpers/datatable-utility.js"></script>
+        <script defer src="~/Areas/Framework/Scripts/Helpers/date-utility.js"></script>
+        <script defer src="~/Areas/Framework/Scripts/Helpers/hotkey-utility.js"></script>
+        <script defer src="~/Areas/Framework/Scripts/Helpers/global-constants.js"></script>
+        <script defer src="~/Areas/Framework/Scripts/Helpers/ui-interface.js"></script>
+        <script defer src="~/Areas/Framework/Scripts/Helpers/master-page.js"></script>
+        <script defer src="~/Areas/Home/Scripts/custom-validations.js"></script>
+        <script defer src="~/Areas/Home/Scripts/sidebar-features.js"></script>
+        <script defer src="~/Areas/Framework/Scripts/Helpers/typeahead-utility.js"></script>
+        <script defer src="~/Areas/Framework/Scripts/Helpers/blood-hound.js"></script>
+        <script defer src="~/Areas/Framework/Scripts/Helpers/list-group-helper.js"></script>
+        @*<script defer src="~/Areas/Framework/Scripts/Helpers/user-access-utility.js"></script>*@
+
+    }
+    else
+    {
+        <script defer src="~/Areas/Home/Scripts/global-scripts.min.js?v=@System.Configuration.ConfigurationManager.AppSettings["version"]"></script>
+
+    }
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,214 @@
+body {
+    box-sizing: border-box;
+    font-size: 12px;
+    font-family: Roboto, Helvetica, sans-serif;
+}
+
+
+.grid {
+    display: grid;
+    grid-template-rows: 8vh 92vh;
+    grid-gap: 0;
+}
+
+.header {
+    background: rgb(249,132,31);
+    background: linear-gradient(0deg, #026642 0%, #008756 63%);
+    color: #fff;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+
+    &_logo img {
+        max-height: 27px;
+    }
+
+    &_title {
+        margin: 0;
+    }
+}
+
+.landing {
+
+    > .row:first-child {
+        position: relative;
+        overflow: hidden;
+
+
+        &:before {
+            content: '';
+            display: block;
+            top: 0;
+            left: 0;
+            position: absolute;
+            height: 100vh;
+            width: 100vw;
+            background-color: white;
+            /*background: url("../../Assets/SignIn/Images/backdrop-stripes.png") no-repeat -405px -200px, url("../../Assets/SignIn/Images/backdrop-stripes.png") no-repeat -500px -331px;*/
+            background-size: 100%, 300%;
+            opacity: 0.10;
+        }
+    }
+
+    &_left-panel {
+        background: url('../../Assets/SignIn/Images/landing_backdrop.png') no-repeat bottom left;
+    }
+
+
+    &_container {
+        padding: 4em;
+        /*background-color: white;*/
+        overflow: hidden;
+        position: relative;
+        /*&:before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            background-color: white;
+            height: 100vh;
+            top: 0;
+            z-index: -90;
+        }*/
+
+        &:before {
+            content: '';
+            display: block;
+            top: 0;
+            left: 0;
+            position: absolute;
+            height: 100vh;
+            width: 100vw;
+            background-color: white;
+            background-size: 100%, 300%;
+            opacity: 0.30;
+        }
+
+
+        .footer-container {
+            position: absolute;
+            bottom: 2em;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+        }
+    }
+
+    &_header {
+        font-weight: 300;
+        font-size: 3.6em;
+        margin-left: -0.1em;
+
+        span {
+            padding-left: 2px;
+            border-right: .08em solid;
+            animation: caret 1s steps(1) infinite;
+        }
+
+        @keyframes caret {
+            50% {
+                border-color: transparent;
+            }
+        }
+    }
+
+    &_subheader {
+        font-size: 1.27em;
+    }
+
+    &_form {
+        padding: 4em 0 0;
+
+        label {
+            font-size: 1.2em;
+        }
+    }
+}
+
+
+/*.grid * {
+    border: 1px solid #000;
+}*/
+
+
+@media (min-width: 768px) {
+    .landing {
+
+        &_container {
+            box-shadow: 2px 0 50px rgba(210, 210, 210, 0.6);
+        }
+
+
+        &_image {
+            background: url('../../Assets/SignIn/Images/hms-background.png') no-repeat center;
+            background-size: 100%;
+        }
+
+
+        &_wrapper {
+            transform: translateY(35%);
+            /*background: url('../../Assets/SignIn/Images/signin-main-logo.png') no-repeat left bottom; TODO*/
+            /*background: left bottom 10% no-repeat url("../../Assets/SignIn/Images/signin-main-logo.png");*/
+            background-size: 300px;
+        }
+    }
+
+    $btn-signin-size: 60px;
+
+    .btn.btn-brand.btn-elevate.btn-sign-in {
+        position: relative;
+        border: none;
+        padding: calc(#{$btn-signin-size} / 2);
+        width: $btn-signin-size;
+        height: $btn-signin-size;
+        border-radius: calc(#{$btn-signin-size} / 2);
+        background: rgb(255,255,255);
+        background: radial-gradient(at top left, white 0%, #fffbf5 18%, #026642 70%, #026642 85%);
+        box-shadow: 0px 1px 20px rgba(125, 255, 123, 0.64), 10px 20px 21px rgba(100, 255, 113, 0.22) !important;
+        transition: all 0.5s ease-in-out;
+
+        i {
+            font-size: 3.0em;
+            position: absolute;
+            left: 49%;
+            top: 50%;
+            transform: translate(-41%, -50%);
+            color: #fff5e6;
+            font-weight: 900;
+            text-shadow: -1px -1px 0px rgb(249,180,74);
+        }
+    }
+
+    .btn.btn-brand.btn-elevate.btn-sign-in:hover,
+    /*.btn.btn-sign-in:focus,*/
+    .btn.btn-brand.btn-elevate.btn-sign-in:active {
+        transform: scale(1.15);
+        box-shadow: -2px 1px 24px rgba(255, 213, 123, 0.34), 10px 29px 36px rgba(247, 132, 53, 0.15) !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    .landing {
+
+
+        > .row:first-child {
+            background-size: 20vw;
+        }
+
+        &_wrapper {
+            transform: translateY(15%);
+        }
+    }
+}
+
+@media (min-width: 1300px) {
+    .landing {
+
+        &_container {
+            padding: 6em;
+        }
+
+        &_wrapper {
+            transform: translateY(8%);
+        }
+    }
+}

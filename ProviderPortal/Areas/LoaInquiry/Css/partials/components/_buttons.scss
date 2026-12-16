@@ -1,0 +1,117 @@
+.btn-icon-primary {
+    border-radius: .25rem;
+    border: none;
+    background: #9baeb4;
+    // background: linear-gradient(0deg, #7a8e98 0%, #a0b9c1 70%);
+    transition: all 100ms ease;
+    
+    i {
+        color: #fff;
+        font-size: $footer-btn-size !important;
+    }   
+    
+    &:active,
+    &:hover {
+        // box-shadow: 2px 2px 3px #3d44657d;
+        background: #f3ae3d;
+        // background:linear-gradient(0deg, #e6b05c 0%, #ffd18a 70%);
+
+        i {
+            color: #fff;
+        }
+    }
+}
+
+.btn-icon-secondary {
+    border-radius: .25rem;
+    border: none;
+    background: var(--color-casper);
+    // box-shadow: 0 0 1px 1px inset #7a8e98;
+    color: #fff;
+    transition: all 100ms ease;
+
+    i {
+        color: #fff;
+        font-size: $footer-btn-size !important;
+    }
+
+
+    &:active,
+    &:hover {
+        // box-shadow: 0 0 1px 1px inset #ffb822;
+        background: #BFD7EA;
+        color: #fff;
+
+        i {
+            // color: #ffb822;
+            color: #fff;
+        }
+    }
+}
+
+.btn-g-primary {
+    background:linear-gradient(0deg, #e6b05c 0%, #ffd18a 70%) !important;
+
+    &:hover {
+        background:linear-gradient(0deg, #e6b05c 0%, #e6b05c 70%) !important;
+    }
+}
+
+.btn.btn-icon.btn-xs, 
+.btn-group-xs>.btn.btn-icon {
+    height: 2rem;
+    width: 2.5rem;
+    font-size: .875rem;
+    line-height: 1.5;
+    border-radius: .2rem;
+    padding: 0 !important;
+}
+
+
+
+.btn-footer {
+    height: $footer-btn-height !important;
+}
+
+.fab-button {
+    position: absolute;
+    height: $fab-diameter;
+    width: $fab-diameter;
+    border-radius: $fab-diameter;
+    top: -40%;
+    right: $aside-width + 25px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-box-pack: center;
+    -webkit-box-align: center;
+    padding: 0;
+    
+    transition: all 0.3s ease;
+
+    box-shadow:0px 0px 13px 2px rgba(82, 63, 105, 0.23);
+
+    cursor: pointer;
+
+    i {
+        font-size: 2.5em !important;
+        font-weight: 600;
+
+        padding: 0;
+    margin: 0;
+    line-height: 0;
+        // position: absolute;
+        // top: 48%;
+        // left: 54%;
+        // transform: translate(-50%, -50%);
+    }
+}
+
+.button_container {
+    .btn {
+        &:focus {
+            box-shadow: 0 0 2px 1px #5578eb;
+        }
+    }
+}

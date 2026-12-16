@@ -1,0 +1,93 @@
+﻿<div class="modal fade formModal" id="createToDoModal" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-md modal-dialog-centered" role="document">
+        <div class="modal-content border-0">
+            <div class="modal-header py-2">
+                <h1 class="modal-title">
+                    Creating Todo
+                </h1>
+                <button href="#" id="btnCancel" data-toggle="modal" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <form class="mas-form" method="post" action="/home/dashboard/save-todo" id="frmSaveTodo">
+                <div class="modal-body mas-form p-3">
+                    <div class="card p-2" id="details">
+                        <div class="form-group mb-0 row m-2">
+                            <div class="col-12 pl-0 pr-0">
+                                <input type="hidden" checked="" name="detno" id="txtDetno" value="0">
+                                 
+
+                                <div class="input-group input-group-sm">
+                                    <textarea class="form-control-plaintext form-control form-control-sm search-input-custom no-resize form-control-custom-bg" name="todotext" id="txtMessage" rows="3" placeholder="Enter your ToDo here ..."></textarea>
+                                </div>
+
+                                <div class=" bottom-divider p-0 mt-1 mb-2"></div>
+                                <div class="form-group mb-1 row mt-2">
+                                    <label class="col-3 col-form-label">Level of Priority<span class="pull-right">:</span></label>
+                                    <div class="col-9 pt-3">
+                                        <div class="kt-radio-inline">
+                                            <label class="col-2 kt-radio">
+                                                <input class="rbImportant" type="radio" name="important" id="rbNone" value="0">
+                                                None <span></span>
+                                            </label>
+                                            <label class="col-2 kt-radio kt-radio--warning">
+                                                <input class="rbImportant" type="radio" name="important" id="rbLow" value="3">
+                                                Low  <span></span>
+                                            </label>
+                                            <label class="col-2=3 kt-radio kt-radio--warning">
+                                                <input class="rbImportant" type="radio" name="important" id="rbMedium" value="2">
+                                                Medium <span></span>
+                                            </label>
+                                            <label class="col-2 kt-radio kt-radio--danger">
+                                                <input class="rbImportant" type="radio" name="important" id="rbHigh" value="1">
+                                                High<span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group mb-0 row">
+                                    <label class="col-3 col-form-label">Remind me on<span class="pull-right">:</span></label>
+                                    <div class="col-2 pt-2">
+                                        <div class="input-group input-group-sm">
+                                            <div class="col-2 pt-0 mt-0">
+                                                <span class="kt-switch p-0 m-0 kt-switch--sm kt-switch--accent">
+                                                    <label>
+                                                        <input name="completed" type="checkbox" tabindex="0" id="rbRemindMe">
+                                                        <span></span>
+                                                    </label>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-7 pl-0">
+                                        <div class="input-group input-group-sm">
+                                           <input type="text" name="reminder" class="form-control form-control-sm text-center bg-secondary" id="dateRemindMeDay" disabled="disabled">
+                                            <div class="input-group-append" id="btnCalendar">
+                                                <span class="input-group-text"> <i class="la la-calendar"></i> </span>
+                                            </div>
+                                            <input name="remindertime" autocomplete="off" class="form-control form-control-sm text-center bg-secondary" disabled="disabled" data-inputmask="'alias': 'datetime','inputFormat': 'hh:MM tt'" id="txtRemindMeTime" maxlength="20" type="text" value="" im-insert="false">
+                                      </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="modal-footer py-2">
+                    <div class="k-form__group k-form__group--inline float-right" data-toggle="tooltip" data-placement="top" data-trigger="hover" data-original-title="Remove">
+                        <button type="button" id="btnRemove" class="btn btn-danger d-none"><i class="la la-trash"></i>Delete</button>
+                    </div>
+                    <div class="k-form__group k-form__group--inline float-right" data-toggle="tooltip" data-placement="top" data-trigger="hover" data-original-title="Press F8 for shortcut key">
+                        <button type="submit" id="btnSubmit" class="btn btn-save px-3"><i class="la la-save"></i>Save</button>
+                    </div>
+                </div>
+                </form>
+            </div>
+    </div>
+</div>
+
+
+
+

@@ -1,0 +1,320 @@
+﻿@model TccProviderNetwork.Areas.LoaInquiry.Models.LoaInquiryReportsModel.LoaReport
+@using TccProviderNetwork.Helpers
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@Model.loano - LOA Emergency Treatment Form</title>
+
+    @if (HttpContext.Current.IsDebuggingEnabled == true)
+    {
+        <link href="~/Content/bootstrap.css" rel="stylesheet" />
+        <link href="~/Areas/LoaInquiry/Css/reports/loa-emergency.css" rel="stylesheet" />
+    }
+    else
+    {
+        <link href="@Server.MapPath("~/Content/bootstrap.css")" rel="stylesheet" />
+        <link rel="stylesheet" href="@Server.MapPath("~/Areas/LoaInquiry/Css/reports/loa-emergency.css")">
+    }
+
+</head>
+<body>
+    @*@if (ProdHelper.IsDemo())
+        {
+            <table class="w-100">
+                <tr>
+                    <td width="300" valign="bottom">
+                        <img  style="width: 300px; height: auto;" src="@Html.Raw(Server.MapPath("~/Assets/reports/tcc-email-logo.png"))" />
+                    </td>
+                </tr>
+            </table>
+        }
+        else
+        {
+            <table class="w-100">
+                <tr>
+                    <td width="300" valign="bottom">
+                        <img style="width: 300px; height: auto;" src="@Html.Raw(Server.MapPath("~/Assets/reports/insular-colored-eagle.jpg"))" />
+                        <p class="pl-2 mb-0">A Subsidiary of The Insular Life Assurance Company, Ltd.</p>
+                    </td>
+                </tr>
+            </table>
+        }*@
+
+    @*<table class="w-100">
+            <tr>
+                <td width="300" valign="bottom">
+                    <img style="width: 300px; height: auto;" src="@Html.Raw(Server.MapPath("~/Assets/reports/insular-colored-eagle.jpg"))" />
+                    <p class="pl-2 mb-0">A Subsidiary of The Insular Life Assurance Company, Ltd.</p>
+                </td>
+            </tr>
+        </table>*@
+
+    <table class="w-100" style="margin-bottom:30px !important;">
+        <tr>
+            <td width="150" valign="bottom">
+                <img style="width: 250px; height: auto;" src="@Html.Raw(Server.MapPath("~/Assets/Images/federal-life.png"))" />
+            </td>
+            <td width="450" valign="top" style="text-align: right !important; padding-top: 20px !important; padding-right: 15px !important;">
+                <small class="d-block">9th Floor, One Griffinstone Building, Commerce Avenue, corner Spectrum Midway</small>
+                <small class="d-block">Filinvest Corporate City, ALabang Muntinlupa</small>
+                <small class="d-block">E-mail: customercare@federallife.com.ph Web: http://www.federallifeinsurance.com.ph</small>
+            </td>
+        </tr>
+    </table>
+
+    <h5 class="text-center my-3" style="font-family:'Times New Roman', Times, serif">EMERGENCY ROOM TREATMENT FORM</h5>
+
+    <table class="w-100">
+        <tr>
+            <td class="w-60" valign="top">
+
+                <table class="w-100 ">
+                    <tr>
+                        <th class="w-30">
+                            <span class="colon-after  ">
+                                Name of Member
+                            </span>
+                        </th>
+                        <td colspan="3" class="w-70 report-input  border-bottom-1 mx-2">
+                            @Model.membername
+                        </td>
+                    </tr>
+                    <tr>
+                        <th class="w-30 ">
+                            <span class="colon-after  ">
+                                ID Number
+                            </span>
+                        </th>
+
+                        <td class="w-20 report-input border-bottom-1">
+                            @Model.memberno
+                        </td>
+                        <th class="w-30">
+                            <span class="colon-after  ">
+                                Expiration Date
+                            </span>
+                        </th>
+                        <td class="w-20 report-input border-bottom-1 mx-2">
+                            @Convert.ToDateTime(Model.datedue).ToString("MM/dd/yyyy")
+                        </td>
+                    </tr>
+                    <tr>
+                        <th class="w-30">
+                            <span class="colon-after  ">
+                                Age / Sex
+                            </span>
+                        </th>
+                        <td colspan="3" class="w-70 report-input border-bottom-1 mx-2">
+                            @Html.Raw(Model.age) &nbsp;&nbsp; / &nbsp;&nbsp; @Html.Raw(Model.gender)
+                        </td>
+                    </tr>
+
+                </table>
+
+            </td>
+            <td class="w-40" valign="top">
+
+                <table class="w-100 ">
+                    <tr>
+                        <th class="w-40">
+                            <span class="colon-after  ">
+                                Date
+                            </span>
+                        </th>
+                        <td class="w-60 report-input border-bottom-1 mx-2">
+                            @*@Html.Raw(DateTime.Now.ToString("MM/dd/yyyy"))*@
+                            @Convert.ToDateTime(Model.loadate).ToString("MM/dd/yyyy")
+                        </td>
+                    </tr>
+                    <tr>
+                        <th class="w-40">
+                            <span class="colon-after  ">
+                                Time
+                            </span>
+                        </th>
+                        <td class="w-60 report-input border-bottom-1 mx-2">
+                            @Convert.ToDateTime(Model.loadate).ToString("hh:mm tt")
+                            @*@Html.Raw(DateTime.Now.ToString("hh:mm tt"))*@
+                        </td>
+                    </tr>
+                    <tr>
+                        <th class="w-40">
+                            <span class="colon-after  ">
+                                Hospital
+                            </span>
+                        </th>
+                        <td class="w-60 report-input border-bottom-1 mx-2">
+                            @Model.providername
+                        </td>
+                    </tr>
+                </table>
+
+            </td>
+
+        </tr>
+
+    </table>
+
+    <table class="w-100 mt-4">
+        <tr>
+            <th class="text-center w-50">Chief Complaints</th>
+            <th class="text-center">Findings / Diagnosis</th>
+        </tr>
+        <tr>
+            <td class="w-50 p-1">
+                <table class="w-100">
+                    <tr>
+                        <td class="border-bottom-1  report-input">
+                            &nbsp;
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="border-bottom-1">
+                            &nbsp;
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="border-bottom-1">
+                            &nbsp;
+                        </td>
+                    </tr>
+                </table>
+            </td>
+            <td class="w-50 p-1">
+                <div class="w-100 position-relative">
+                    <table class="w-100">
+                        <tr>
+                            <td class="border-bottom-1">
+                                &nbsp;
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="border-bottom-1">
+                                &nbsp;
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="border-bottom-1">
+                                &nbsp;
+                            </td>
+                        </tr>
+                    </table>
+                    <p class="position-absolute w-100" style="top:0; line-height: 19px">
+                        @{
+                            string primdiagnosis = Model.primarydiagnosis;
+                            string _diagnosis = primdiagnosis;
+                            if (primdiagnosis.Trim() != "")
+                            {
+                                _diagnosis += ".";
+                            }
+                            _diagnosis += " " + Model.diagnosis;
+
+                        }
+
+                        @_diagnosis
+
+                    </p>
+                </div>
+            </td>
+        </tr>
+
+    </table>
+
+    <table class="w-100 mt-3">
+        <tr>
+            <th class="text-center w-50">Management Given</th>
+            <th class="text-center">Remarks</th>
+        </tr>
+        <tr>
+            <td class="w-50 p-1">
+                <div class="w-100 position-relative">
+                    <table class="w-100">
+                        <tr>
+                            <td class="border-bottom-1  report-input">
+                                &nbsp;
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="border-bottom-1">
+                                &nbsp;
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="border-bottom-1">
+                                &nbsp;
+                            </td>
+                        </tr>
+                    </table>
+                    <p class="position-absolute w-100" style="top:0; line-height: 19px">
+                        @Model.procedures
+                    </p>
+                </div>
+            </td>
+            <td class="w-50 p-1">
+                <div class="w-100 position-relative">
+                    <table class="w-100">
+                        <tr>
+                            <td class="border-bottom-1  report-input">
+                                &nbsp;
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="border-bottom-1">
+                                &nbsp;
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="border-bottom-1">
+                                &nbsp;
+                            </td>
+                        </tr>
+                    </table>
+                    <p class="position-absolute w-100" style="top:0; line-height: 19px">
+                        @Model.remarks
+                    </p>
+                </div>
+
+            </td>
+        </tr>
+
+    </table>
+
+    <table class="w-100 mt-5">
+        <tr>
+            <td class="w-50 px-1">
+                <table class="w-100">
+                    <tr>
+                        <td class="report-input border-bottom-1 text-center">
+                            @Model.membername.ToUpper()
+                        </td>
+                    </tr>
+                </table>
+            </td>
+            <td class="w-50 px-1">
+                <table class="w-100">
+                    <tr>
+                        <td class=" border-bottom-1"> &nbsp; </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td class="w-50 px-1 text-center">
+                <p>Patient's Name and Signature</p>
+                <p class="mb-0">Guardians, signature and relationship to the member</p>
+            </td>
+            <td class="w-50 px-1 text-center">
+                Emergency Physician's Name and Signature
+            </td>
+        </tr>
+    </table>
+
+
+</body>
+</html>

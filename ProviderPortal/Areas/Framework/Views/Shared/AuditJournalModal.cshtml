@@ -1,0 +1,78 @@
+﻿<div class="modal fade" id="auditJournalModal" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-md modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header py-2">
+                <h5 class="modal-title">Audit Journal</h5>
+                <div id="divCloseModalTop">
+                    <a href="#" id="btnCloseJournalModal" class="close" data-dismiss="modal"><span aria-hidden="true">×</span></a>
+                </div>
+            </div>
+            <div class="kt-portlet mb-0 mas-form">
+                <div class="kt-portlet__body p-3">
+                    <div class="kt-form kt-fork--label-right pb-3" id="searchJournal">
+                        <div class="row align-items-center">
+                            <div class="col-xl-12 order-2 order-xl-1">
+                                <div class="row align-items-center no-gutters">
+                                    <div class="col-lg-4 k-margin-b-20-tablet-and-mobile to-extend pr-2">
+                                        <div class="input-group input-group-sm" id="dateCreatedRange">
+                                            <input type="text" class="form-control form-control-sm text-center" placeholder="Date Created From" id="dateCreatedFrom" autocomplete="off" />
+                                            <div class="input-group-append">
+                                                <span class="input-group-text"><i class="la la-ellipsis-h"></i></span>
+                                            </div>
+                                            <input type="text" class="form-control form-control-sm text-center" placeholder="Date Created To" id="dateCreatedTo" autocomplete="off" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 kt-margin-b-20-tablet-and-mobile to-extend" id="_QuickSearchCreatedBy">
+                                        <div class="kt-input-icon kt-input-icon--left">
+                                            <input type="text" class="form-control form-control-sm  kt-input search-input-custom bg-white" placeholder="Search Created By" data-col-index="1" id="txtCreatedByName" tabindex="0" name="createdbyname" autocomplete="off" value="">
+                                            <button type="button" tabindex="" class="kt-input-icon__icon kt-input-icon__icon--right cursor-pointer btn btn-sm btn-icon bg-readonly btn-secondary d-none btnReset" id="btnResetSearchCreatedBy">
+                                                <span><i class="la la-close text-danger"></i></span>
+                                            </button>
+                                            <span class="kt-input-icon__icon kt-input-icon__icon--left">
+                                                <span><i class="la la-search"></i></span>
+                                            </span>
+                                        </div>
+                                        <input type="hidden" name="createdby" value="0" id="txtCreatedBy" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header kt-font-bold">
+                            <h5 class="card-title mb-0" id="txtJournalTitle"></h5>
+                        </div>
+                        <div class="card-body pr-0">
+                            <div style="height: 500px; overflow-y: auto;">
+                                <div id="journalList" data-html="true" class="k-list k-list--badge pr-4">
+
+                                </div>
+                            </div>
+                        </div>
+                        <form id="formInsertNotes" class="border-top" style="display: none;">
+                            <div class="form-group row mt-2 mb-0">
+                                <div class="col-lg-12">
+                                    <div class="input-group input-group-sm mb-1">
+                                        <textarea class="form-control no-resize" name="notes" maxlength="240" id="txtInsertNotes" autocomplete="off" rows="4"></textarea>
+                                        <div class="input-group-append">
+                                            <button class="btn btn-sm btn-save" type="submit" title="Add Note" data-toggle="tooltip" data-placement="top">
+                                                <i class="la la-arrow-up"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer py-2">
+                <div class="mr-auto">
+                    <div id="divCloseModal">
+                        <a href="#" id="btnCloseJournalModal" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

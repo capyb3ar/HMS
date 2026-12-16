@@ -1,0 +1,294 @@
+﻿<div class="modal fade formModal" id="createRequestLoaModal" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 800px; max-width: 800px;">
+        <div class="modal-content">
+            <div class="modal-header py-3">
+                <h5 class="modal-title font-weight-normal">
+                    Creating Request LOA
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">×</span> </button>
+            </div>
+            <div class="modal-body p-0 mas-form">
+                @*<form class="mas-form" method="post" action="/requestloa/request-loa-ledger/save-request-loa" id="frmCreateRequestLoa">*@
+                <form id="frmCreateRequestLoa">
+                    <div class="kt-content kt-grid__item kt-grid__item--fluid p-0" id="k_content">
+                        <div class="kt-portlet mb-0" style="padding: 10px 30px 20px 30px">
+                            <div class="kt-portlet__body kt-portlet__body--fit">
+                                <div class="k-wizard-v3" id="k_wizard_v3" data-kwizard-state="step-first">
+
+                                    <!--begin: Form Wizard Form-->
+
+                                    <div class="row">
+                                        <div class="col-8">
+                                            <div class="kt-heading kt-heading--md mt-3 mb-0"> <h5 id="lblWizardTitle" class="kt-font-brand font-weight-normal">Choose a reason for this request</h5></div>
+                                        </div>
+                                        <div class="col-4">
+                                            <!--begin: Form Wizard Nav -->
+                                            <div class="k-wizard-v3__nav p-0">
+                                                <div class="k-wizard-v3__nav-line mb-2"></div>
+                                                <div class="k-wizard-v3__nav-items">
+                                                    <a class="k-wizard-v3__nav-item" href="#" data-kwizard-type="step" data-kwizard-state="current">
+                                                        <span>1</span> <i class="fa fa-check"></i>
+                                                        @*<div class="k-wizard-v3__nav-label">Reason for Request</div>*@
+                                                    </a>
+                                                    <a class="k-wizard-v3__nav-item" href="#" data-kwizard-type="step">
+                                                        <span>2</span> <i class="fa fa-check"></i>
+                                                        @*<div class="k-wizard-v3__nav-label">Chief Complaint</div>*@
+                                                    </a>
+                                                    <a class="k-wizard-v3__nav-item" href="#" data-kwizard-type="step">
+                                                        <span>3</span> <i class="fa fa-check"></i>
+                                                        @*<div class="k-wizard-v3__nav-label">Doctor Name</div>*@
+                                                    </a>
+                                                    <a class="k-wizard-v3__nav-item" href="#" data-kwizard-type="step">
+                                                        <span class="mr-0">4</span> <i class="fa fa-check"></i>
+                                                        @*<div class="k-wizard-v3__nav-label">Summary</div>*@
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <!--end: Form Wizard Nav -->
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class="card shadow-sm mt-3">
+                                        <div class="card-body rounded list-group-item-secondary">
+                                            <div class="kt-widget-9__chart mt-0 p-3">
+                                                <div class="row no-gutters bottom-divider pb-1 ">
+                                                    <div class="col-md-4">
+                                                        <label class="kt-font-bold">Company Name</label>
+                                                    </div>
+                                                    <div class="col-md-8 text-right">
+                                                        <label id="lblCompanyName" class="text-right kt-font-brand font-weight-normal"></label>
+                                                    </div>
+                                                </div>
+                                                <div class="row no-gutters bottom-divider pb-1  pt-2">
+
+                                                    <div class="col-md-4">
+                                                        <label class="kt-font-bold w-100 mb-0">Member Name</label>
+                                                        <label class="kt-font-bold w-100">(Member ID)</label>
+                                                    </div>
+                                                    <div class="col-md-8 text-right">
+                                                        <label id="lblMemberName" class="text-right kt-font-brand font-weight-normal w-100 mb-0"></label>
+                                                        <label id="lblMemberID" class="text-right w-100 mb-0"></label>
+                                                    </div>
+                                                </div>
+                                                <div class="row no-gutters bottom-divider pb-1  pt-2">
+                                                    <div class="col-md-4">
+                                                        <label class="kt-font-bold">LOA Requisition at</label>
+                                                    </div>
+                                                    <div class="col-md-8 text-right">
+                                                        <label id="lblRequisitionAt" class="text-right kt-font-brand font-weight-normal mb-0"></label>
+                                                        <label id="lblRequisitionAtCityProvince" class="text-right w-100 mb-0"></label>
+                                                    </div>
+                                                </div>
+                                                <div class="row no-gutters bottom-divider pb-1 pt-2 input-scheduled-on">
+                                                    <div class="col-md-4">
+                                                        <label class="kt-font-bold">Expected Date of Visit</label>
+                                                    </div>
+                                                    <div class="col-md-8 text-right">
+                                                        <label id="lblScheduledOn" class="text-right kt-font-brand font-weight-normal"></label>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row no-gutters bottom-divider pb-1  pt-2 input-reason-request d-none">
+                                                    <div class="col-md-4">
+                                                        <label class="kt-font-bold">Reason for Request</label>
+                                                    </div>
+                                                    <div class="col-md-8 text-right">
+                                                        <label id="lblReasonForRequest" class="text-right kt-font-brand font-weight-normal"></label>
+                                                    </div>
+                                                </div>
+                                                <div class="row no-gutters bottom-divider pb-1  pt-2 input-chief-complaint d-none">
+                                                    <div class="col-md-4">
+                                                        <label class="kt-font-bold chief-complaint-caption">Chief Complaint</label>
+                                                    </div>
+                                                    <div class="col-md-8 text-right">
+                                                        <label id="lblChiefComplaint" class="text-right kt-font-brand font-weight-normal"></label>
+                                                    </div>
+                                                </div>
+                                                <div class="row no-gutters bottom-divider pb-1  pt-2 input-doctor-name d-none">
+                                                    <div class="col-md-4">
+                                                        <label class="kt-font-bold">Doctor Name</label>
+                                                    </div>
+                                                    <div class="col-md-8 text-right">
+                                                        <label id="lblDoctorName" class="text-right kt-font-brand font-weight-normal"></label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!--begin: Form Wizard Step 1-->
+                                    <div class="k-wizard-v3__content w-100 mb-3" data-kwizard-type="step-content" data-kwizard-state="current">
+
+                                        <div class="card shadow-sm mt-3">
+                                            <div class="card-body rounded list-group-item-secondary" style="background-color:#fef9f8">
+                                                <div class="k-form__section k-form__section--first">
+                                                    @*<div class="pt-3">
+            <input type="text" class="form-control datepicker" placeholder="Date of Visit" name="dateofvisit" id="txtDateOfVisit" autocomplete="off" />
+        </div>*@
+                                                    <div class="pt-0">
+                                                        <select class="form-control bootstrap-select" data-col-index="1" id="drpReasonForRequest" name="loaconcernno">
+                                                            <option value="">Reason for Request</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="pt-2 specify-other-reason d-none">
+                                                        <textarea name="specifyOtherReason" autocomplete="off" class="form-control form-control-sm search-input-custom no-resize form-control-custom-bg" id="txtSpecifyOtherReason" maxlength="240" rows="4"></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                            <!--end: Form Wizard Step 1-->
+                                            <!--begin: Form Wizard Step 2-->
+                                    <div class="k-wizard-v3__content w-100 mb-3" data-kwizard-type="step-content">
+                                        <div class="card shadow-sm mt-3">
+                                            <div class="card-body rounded list-group-item-secondary" style="background-color:#fef9f8">
+
+                                                <div class="k-form__section k-form__section--first">
+
+                                                    <div class="pt-0 chief-complaints">
+                                                        <select class="form-control bootstrap-select selectpicker" name="chiefcomplaint" id="drpChiefComplaint" data-size="5">
+                                                            <option value="" class="first-option">SELECT CHIEF COMPLAINT</option>
+                                                            <option value="HEADACHE">HEADACHE</option>
+                                                            <option value="NAUSEA">NAUSEA</option>
+                                                            <option value="NASAL PAIN">NASAL PAIN</option>
+                                                            <option value="SHORTNESS OF BREATH">SHORTNESS OF BREATH</option>
+                                                            <option value="FATIGUE">FATIGUE</option>
+                                                            <option value="LOSS OF APPETITE">LOSS OF APPETITE</option>
+                                                            <option value="MUSCLE WEAKNESS">MUSCLE WEAKNESS</option>
+                                                            <option value="BONES OR JOINT PAIN">BONES OR JOINT PAIN</option>
+                                                            <option value="BLEEDING">BLEEDING</option>
+                                                            <option value="BRUISING">BRUISING</option>
+                                                            <option value="OTHERS">OTHERS</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="pt-2 specify-chief-complaints d-none">
+                                                        <textarea name="specifyChiefComplaint" autocomplete="off" class="form-control form-control-sm search-input-custom no-resize form-control-custom-bg" id="txtSpecifyChiefComplaint" maxlength="240" rows="4"></textarea>
+                                                    </div>
+                                                    <div class="pt-0 diagnosis d-none">
+                                                        <select class="form-control bootstrap-select selectpicker" name="diagnosis" id="drpDiagnosis" data-size="5">
+                                                            <option value="" class="first-option">SELECT DIAGNOSIS</option>
+                                                            <option value="HEADACHE">HEADACHE</option>
+                                                            <option value="NAUSEA">NAUSEA</option>
+                                                            <option value="NASAL PAIN">NASAL PAIN</option>
+                                                            <option value="SHORTNESS OF BREATH">SHORTNESS OF BREATH</option>
+                                                            <option value="FATIGUE">FATIGUE</option>
+                                                            <option value="LOSS OF APPETITE">LOSS OF APPETITE</option>
+                                                            <option value="MUSCLE WEAKNESS">MUSCLE WEAKNESS</option>
+                                                            <option value="BONES OR JOINT PAIN">BONES OR JOINT PAIN</option>
+                                                            <option value="BLEEDING">BLEEDING</option>
+                                                            <option value="BRUISING">BRUISING</option>
+                                                            <option value="OTHERS">OTHERS</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="pt-2 specify-chief-diagnosis d-none">
+                                                        <textarea name="specifyDiagnosis" autocomplete="off" class="form-control form-control-sm search-input-custom no-resize form-control-custom-bg" id="txtSpecifyDiagnosis" maxlength="240" rows="4"></textarea>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                            <!--end: Form Wizard Step 2-->
+                                            <!--begin: Form Wizard Step 3-->
+                                    <div class="k-wizard-v3__content w-100 mb-3" data-kwizard-type="step-content">
+                                        <div class="card shadow-sm mt-3">
+                                            <div class="card-body rounded list-group-item-secondary" style="background-color:#fef9f8">
+                                                <div class="k-form__section k-form__section--first">
+                                                    <div class="pt-0">
+                                                        <div class="row no-gutters align-items-center mb-1">
+
+                                                            <div class="col-lg-12 col-sm-12 mb-0 position-relative parent-col">
+                                                                <div class="d-flex flex-column">
+                                                                    <div class="flex-fill" id="_QuickSearchDoctors">
+                                                                        <div class="kt-input-icon kt-input-icon--left form-control-width">
+                                                                            <div class="mas-required caret-container">
+                                                                                <input type="text" class="form-control kt-input search-input-custom pl-3 text-uppercase" placeholder="Search Doctor" data-col-index="1" id="txtDoctorName" tabindex="0" name="doctorname" autocomplete="off" disabled="disabled">
+                                                                                <input type="hidden" name="doctorcode" id="hiddenSearchDoctorcode" value="0" />
+                                                                            </div>
+
+                                                                            <span class="kt-input-icon__icon kt-input-icon__icon--right cursor-pointer btn btn-md btn-icon bg-readonly btn-secondary d-none" id="btnResetSearchDoctor">
+                                                                                <span><i class="la la-close text-danger"></i></span>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                            <!--end: Form Wizard Step 3-->
+                                            <!--begin: Form Wizard Step 4-->
+                                    <div class="k-wizard-v3__content w-100 mb-3" data-kwizard-type="step-content">
+
+                                        <div class="card shadow-sm mt-3">
+                                            <div class="card-body rounded list-group-item-secondary" style="background-color:#fef9f8">
+                                                <div class="text-center mt-0">
+                                                    <div class="text-center w-100 mb-1">
+                                                        <span class="text-info" id="viewTermsAndCondition2" style="text-decoration: underline; cursor: pointer">View Terms and Condition</span>
+                                                    </div>
+                                                    <label id="lblConfirmDownload" class="kt-checkbox kt-checkbox--bold kt-checkbox--brand text-justify pt-2 mb-0" style="padding-top: 1.5px;">
+                                                        <input class="form-control" id="chkConfirm" tabindex="0" type="checkbox" value="true">I have read the terms, condition and disclaimer of requesting for an LOA.
+                                                        <span class="mt-1">
+                                                        </span>
+                                                    </label>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                            </div>
+                                            <!--end: Form Wizard Step 4-->
+                                            <!--begin: Form Actions -->
+                                            <div class="k-form__actions w-100 pt-3 pl-0 pr-0 border-top modal-footer justify-content-between pb-0">
+                                                @*<button type="button" class="btn btn-secondary" id="btnClose" data-dismiss="modal">Close</button>*@
+                                                <div>
+                                                    <div class="btn btn-sm btn-tall btn-wide kt-font-bold kt-font-transform-u" id="btnWizardPrev" data-kwizard-type="action-prev" style="cursor: pointer !important; background-color: #E53E25 !important;color:white !important;"> Previous </div>
+                                                </div>
+                                                <div class="action-buttons">
+
+                                                    <div class="btn btn-success btn-sm btn-tall btn-wide kt-font-bold kt-font-transform-u" id="btnSubmit" data-kwizard-type="action-submit" style="cursor:pointer !important"> Submit </div>
+                                                    <div class="btn btn-info btn-sm btn-tall btn-wide kt-font-bold kt-font-transform-u" id="btnWizardNext" data-kwizard-type="action-next" style="cursor:pointer !important"> Next Step </div>
+                                                </div>
+                                            </div>
+                                            <!--end: Form Actions -->
+                                            <!--end: Form Wizard Form-->
+                                        </div>
+                                    </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+
+
+            @*<div class="modal-footer py-3 justify-content-between">
+                <button type="button" class="btn btn-sm btn-secondary" id="btnClose" data-dismiss="modal">Close</button>
+                <div class="action-buttons">
+                    <button id="btnWizardPrev" type="button" class="btn btn-sm btn-brand d-none" data-kwizard-type="action-prev">
+                        Previous Step
+                    </button>
+                    <button id="btnWizardNext" type="button" class="btn btn-sm btn-brand ml-2" data-kwizard-type="action-next">
+                        Next step
+                    </button>
+                    <button  id="btnSubmit" type="button" class="btn btn-sm btn-success ml-2 d-none" data-kwizard-type="action-submit">
+                        <i class="la la-save"></i>
+                        Save (F8)
+                    </button>
+                </div>
+            </div>*@
+
+
+
+
+
+        </div>
+    </div>
+</div>

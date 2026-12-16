@@ -1,0 +1,265 @@
+﻿@model MASWeb.AlarmCenter.Models.LoaReportModel.LoaReport
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@Model.loano - LOA for Hospitalization</title>
+
+
+    @if (HttpContext.Current.IsDebuggingEnabled == true)
+    {
+        <link href="~/Areas/Framework/Css/bootstrap.css" rel="stylesheet" />
+        @*<link rel="stylesheet" href="~/Content/fonts.css">*@
+        <link href="~/Areas/AlarmCenter/Css/reports/loa-referral-slip.css" rel="stylesheet" />
+    }
+    else
+    {
+        <link href="@Server.MapPath("~/Areas/Framework/Css/bootstrap.css")" rel="stylesheet" />
+        @*<link rel="stylesheet" href="@Server.MapPath("~/Content/fonts.css")">*@
+        <link rel="stylesheet" href="@Server.MapPath("~/Areas/AlarmCenter/Css/reports/loa-hospitalization.css")">
+    }
+
+</head>
+<body>
+    <table class="w-100">
+        <tr>
+            <td class="text-right">@DateTime.Now.ToString("MM/dd/yyyy")</td>
+        </tr>
+        <tr>
+            <td class="text-right">&nbsp;</td>
+        </tr>
+        <tr>
+            <td class="text-right text-danger">@Model.controlno</td>
+        </tr>
+    </table>
+
+
+    <table class="w-100 mt-4">
+        @{
+            string gender = "";
+            if (Model.gender == "F")
+            {
+                gender = "FE";
+            }
+            else
+            {
+                gender = "MA";
+            }
+            <tr>
+                <td class="w-40 pr-4">@Model.membername.ToUpper()</td>
+                <td class="w-20 pr-4">@Model.age / @gender</td>
+                <td class="w-30 text-right">@Model.memberno / @Convert.ToDateTime(Model.effectivity).ToString("MM/dd/yyyy")</td>
+            </tr>
+        }
+    </table>
+
+
+
+    <table class="w-100 mt-4">
+        <tr>
+            <td class="w-40 pr-4">@Model.roomname</td>
+            <td class="w-20 pr-4">&nbsp;</td>
+            <td class="w-30 text-right"> @Convert.ToDecimal(Model.approvedamount).ToString("#,##0.00")</td>
+        </tr>
+        <tr>
+            <td class="py-2">
+            </td>
+            <td class="py-2">
+                @if (Model.philhealth == 1)
+                {
+                    <label class="k-checkbox text-right">
+                        <input type="checkbox" checked="checked">
+                        <span style="background:transparent;border:0"></span>
+                    </label>
+                }
+            </td>
+            <td class="py-2">
+
+                @if (Model.philhealth == 2)
+                {
+                    <label class="k-checkbox">
+                        <input type="checkbox" checked="checked">
+                        <span style="background:transparent;border:0"></span>
+                    </label>
+                }
+
+
+            </td>
+        </tr>
+    </table>
+
+    
+
+    <table class="w-100">
+        <tr>
+            @if (Model.icddisease != "")
+            {
+                <td class="text-left pl-4" width="30%">@Model.icddisease</td>
+
+                if (Model.procedures != "")
+                {
+                    <td class="text-left" width="20%">@Model.procedures</td>
+                }
+
+
+            }
+            else
+            {
+                <td class="text-left pl-4" width="30%">@Model.diagnosis</td>
+                if (Model.procedures != "")
+                {
+                    <td class="text-left" width="20%">@Model.procedures</td>
+                }
+            }
+        </tr>
+        @*<tr>
+            <td class="text-center">@Model.procedures.ToUpper()</td>
+        </tr>*@
+        <tr>
+            <td class="text-left pl-5">@Model.doctorname.ToUpper()</td>
+        </tr>
+        <tr>
+            <td class="text-left pl-3">@Model.remarks</td>
+        </tr>
+
+    </table>
+
+    <table class="w-60 mt-4">
+        @foreach (var data in Model.exclusionList)
+        {
+            <tr>
+                @if (data.exRNB != "")
+                {
+                    <td class="w-10 pr-2">
+                        <label class="k-checkbox">
+                            <input type="checkbox" checked="checked">
+                            <span style="background:transparent;border:0"></span>
+                        </label>
+                    </td>
+                    <td class="w-30 pr-2 text-right">@data.remarkRNB</td>
+                }
+                @if (data.exPI != "")
+                {
+                    <td class="w-10 ">
+                        <label class="k-checkbox">
+                            <input type="checkbox" checked="checked">
+                            <span style="background:transparent;border:0"></span>
+                        </label>
+                    </td>
+                }
+            </tr>
+            <tr>
+                @if (data.exAS != "")
+                {
+                    <td class="w-10 pr-2">
+                        <label class="k-checkbox">
+                            <input type="checkbox" checked="checked">
+                            <span style="background:transparent;border:0"></span>
+                        </label>
+                    </td>
+                    <td class="w-30 pr-2 text-right">@data.remarkAS</td>
+                    <td class="w-10 ">&nbsp;</td>
+                }
+            </tr>
+            <tr>
+                @if (data.exPF != "")
+                {
+                    <td class="w-10 pr-2">
+                        <label class="k-checkbox">
+                            <input type="checkbox" checked="checked">
+                            <span style="background:transparent;border:0"></span>
+                        </label>
+                    </td>
+                    <td class="w-30 pr-2 text-right">@data.remarkPF</td>
+                }
+
+                @if (data.exTC != "")
+                {
+                    <td class="w-10 ">
+                        <label class="k-checkbox">
+                            <input type="checkbox" checked="checked">
+                            <span style="background:transparent;border:0"></span>
+                        </label>
+                    </td>
+                }
+            </tr>
+            <tr>
+                @if (data.exMBL != "")
+                {
+                    <td class="w-10 pr-2">
+                        <label class="k-checkbox">
+                            <input type="checkbox" checked="checked">
+                            <span style="background:transparent;border:0"></span>
+                        </label>
+                    </td>
+                    <td class="w-30 pr-2 text-right">@data.remarkMBL</td>
+                }
+
+                @if (data.exAK != "")
+                {
+                    <td class="w-10 ">
+                        <label class="k-checkbox">
+                            <input type="checkbox" checked="checked">
+                            <span style="background:transparent;border:0"></span>
+                        </label>
+                    </td>
+                }
+            </tr>
+            <tr>
+                @if (data.exTHM != "")
+                {
+                    <td class="w-10 pr-2">
+                        <label class="k-checkbox">
+                            <input type="checkbox" checked="checked">
+                            <span style="background:transparent;border:0"></span>
+                        </label>
+                    </td>
+                    <td class="w-30 pr-2 text-right">@data.remarkTHM</td>
+                }
+                @if (data.exOI != "")
+                {
+                    <td class="w-10 ">
+                        <label class="k-checkbox">
+                            <input type="checkbox" checked="checked">
+                            <span style="background:transparent;border:0"></span>
+                        </label>
+                    </td>
+                }
+            </tr>
+        }
+        @if (Model.otherexclusion.Trim() != "")
+        {
+            <tr>
+                <td class="w-10 pr-2">
+                    <label class="k-checkbox">
+                        <input type="checkbox" checked="checked">
+                        <span style="background:transparent;border:0"></span>
+                    </label>
+                </td>
+                <td class="text-right pr-2" colspan="2">@Model.otherexclusion</td>
+                <td class="w-10 ">&nbsp;</td>
+            </tr>
+        }
+
+    </table>
+
+    <table class="w-40 mt-5">
+        <tr>
+            <td class="w-100 pr-4">@Model.username.ToUpper()</td>
+        </tr>
+    </table>
+
+
+    <table class="w-100" style="margin-top:100px">
+        <tr>
+            <td class="w-60 pr-4">@Model.membername</td>
+            <td class="w-30 pr-4 text-right">@Model.datenow</td>
+        </tr>
+    </table>
+</body>
+</html>

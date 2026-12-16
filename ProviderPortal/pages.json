@@ -1,0 +1,46 @@
+{
+  "PagesFunctions": {
+    "src": [
+      "./TccProviderNetwork/Areas/Framework/Scripts/Helpers/input-masks.js",
+      "./TccProviderNetwork/Areas/Framework/Scripts/Helpers/utility.js",
+      "./TccProviderNetwork/Areas/Framework/Scripts/Helpers/form-utility.js",
+      "./TccProviderNetwork/Areas/Framework/Scripts/Helpers/text-utility.js",
+      "./TccProviderNetwork/Areas/Framework/Scripts/Helpers/datatable-utility.js",
+      "./TccProviderNetwork/Areas/Framework/Scripts/Helpers/date-utility.js",
+      "./TccProviderNetwork/Areas/Framework/Scripts/Helpers/hotkey-utility.js",
+      "./TccProviderNetwork/Areas/Framework/Scripts/Helpers/global-constants.js",
+      "./TccProviderNetwork/Areas/Framework/Scripts/Helpers/ui-interface.js",
+      "./TccProviderNetwork/Areas/Framework/Scripts/Helpers/master-page.js",
+      "./TccProviderNetwork/Areas/Home/Scripts/custom-validations.js",
+      "./TccProviderNetwork/Areas/Home/Scripts/sidebar-features.js",
+      "./TccProviderNetwork/Areas/Framework/Scripts/Helpers/typeahead-utility.js",
+      "./TccProviderNetwork/Areas/Framework/Scripts/Helpers/blood-hound.js",
+      "./TccProviderNetwork/Areas/Framework/Scripts/Helpers/list-group-plugin.js",
+      "./TccProviderNetwork/Areas/Framework/Scripts/Helpers/user-access-utility.js"
+    ],
+    "rename": "global-scripts.js",
+    "dest": "./TccProviderNetwork/Areas/Home/Scripts/"
+  },
+  "Home": {
+    "src": [
+      "./TccProviderNetwork/Areas/Framework/Scripts/Shared/hub-manager.js",
+      "./TccProviderNetwork/Areas/Framework/Scripts/Shared/side-panel-features.js",
+      "./TccProviderNetwork/Areas/Framework/Scripts/Shared/audit-journal.js",
+      "./TccProviderNetwork/Areas/MemberSearch/Scripts/member-search.js",
+      "./TccProviderNetwork/Areas/RequestLoa/Scripts/request-loa-ledger.js",
+      "./TccProviderNetwork/Areas/LoaInquiry/Scripts/loa-inquiry-ledger.js",
+      "./TccProviderNetwork/Areas/Globals/Scripts/globals.js"
+
+    ],
+    "rename": "index.js",
+    "dest": "./TccProviderNetwork/Areas/Home/Scripts/"
+  },
+  "SignIn": {
+    "src": [
+      "./TccProviderNetwork/Areas/Home/Scripts/sign-in.js"
+
+    ],
+    "rename": "signin.js",
+    "dest": "./TccProviderNetwork/Areas/Home/Scripts/"
+  }
+}

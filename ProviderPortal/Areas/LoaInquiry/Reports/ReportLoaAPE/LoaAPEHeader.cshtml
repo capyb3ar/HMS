@@ -1,0 +1,349 @@
+﻿@model TccProviderNetwork.Areas.LoaInquiry.Models.LoaInquiryReportsModel.LoaReport
+@using TccProviderNetwork.Helpers
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@Model.loano - LOA APE Report</title>
+
+    @if (HttpContext.Current.IsDebuggingEnabled == true)
+    {
+        <link href="~/Content/bootstrap.css" rel="stylesheet" />
+        <link href="~/Areas/LoaInquiry/Css/reports/loa-ape.css" rel="stylesheet" />
+    }
+    else
+    {
+        <link href="@Server.MapPath("~/Content/bootstrap.css")" rel="stylesheet" />
+        <link rel="stylesheet" href="@Server.MapPath("~/Areas/LoaInquiry/Css/reports/loa-ape.css")">
+    }
+
+</head>
+<body>
+
+    @*@if(ProdHelper.IsDemo())
+        {
+            <table class="w-100">
+                <tr>
+                    <td class="w-70" valign="top">
+                        <img style="width: 300px; height: auto;" src="@Html.Raw(Server.MapPath("~/Assets/reports/tcc-email-logo.png"))" />
+
+                    </td>
+                    <td class="w-30" valign="top">
+                        <small class="d-block"><b>Toplogic Consulting Corporation</b></small>
+                        <small class="d-block">Insular Life Drive, Filinvest Corporate City</small>
+                        <small class="d-block">Alabang, Muntinlupa</small>
+                        <small class="d-block">Tel. No.   (632) 8823 2230 (office hours)</small>
+                        <small class="d-block pl-4">&nbsp; &nbsp; &nbsp; (632) 8555 5058 (office hours)</small>
+                        <small class="d-block pl-4">&nbsp; &nbsp; &nbsp; +63 917 844 0930 (after office hours)</small>
+                        <small class="d-block">http://www.consulting@toplogic.com.ph</small>
+                    </td>
+                </tr>
+            </table>
+        }
+        else
+        {
+
+            <table class="w-100">
+                <tr>
+                    <td class="w-70" valign="top">
+                        <img style="width: 300px; height: auto;" src="@Html.Raw(Server.MapPath("~/Assets/reports/insular-colored-eagle.jpg"))" />
+                        <p class="pl-2 mb-0">A Subsidiary of The Insular Life Assurance Company, Ltd.</p>
+
+                    </td>
+                    <td class="w-30" valign="top">
+                        <small class="d-block"><b>Insular Health Care Inc.</b></small>
+                        <small class="d-block">No 167 Dela Rosa corner Legaspi Sts</small>
+                        <small class="d-block">Legaspi Village, Makati City 1229</small>
+                        <small class="d-block">Tel. No.  (02) 813-01-31 loc. 8404 (office hours)</small>
+                        <small class="d-block pl-4"> &nbsp; &nbsp; &nbsp; (02) 817-78-57 (after office hours)</small>
+                        <small class="d-block">http://www.insularhealthcare.com.ph</small>
+                    </td>
+                </tr>
+            </table>
+
+        }*@
+
+    @*<table class="w-100">
+            <tr>
+                <td class="w-70" valign="top">
+                    <img style="width: 300px; height: auto;" src="@Html.Raw(Server.MapPath("~/Assets/reports/insular-colored-eagle.jpg"))" />
+                    <p class="pl-2 mb-0">A Subsidiary of The Insular Life Assurance Company, Ltd.</p>
+
+                </td>
+                <td class="w-30" valign="top">
+                    <small class="d-block"><b>Insular Health Care Inc.</b></small>
+                    <small class="d-block">No 167 Dela Rosa corner Legaspi Sts</small>
+                    <small class="d-block">Legaspi Village, Makati City 1229</small>
+                    <small class="d-block">Tel. No.  (02) 813-01-31 loc. 8404 (office hours)</small>
+                    <small class="d-block pl-4"> &nbsp; &nbsp; &nbsp; (02) 817-78-57 (after office hours)</small>
+                    <small class="d-block">http://www.insularhealthcare.com.ph</small>
+                </td>
+            </tr>
+        </table>*@
+
+    <table class="w-100" style="margin-bottom:30px !important;">
+        <tr>
+            <td width="150" valign="bottom">
+                <img style="width: 250px; height: auto;" src="@Html.Raw(Server.MapPath("~/Assets/Images/federal-life.png"))" />
+            </td>
+            <td width="450" valign="top" style="text-align: right !important; padding-top: 20px !important; padding-right: 15px !important;">
+                <small class="d-block">9th Floor, One Griffinstone Building, Commerce Avenue, corner Spectrum Midway</small>
+                <small class="d-block">Filinvest Corporate City, ALabang Muntinlupa</small>
+                <small class="d-block">E-mail: customercare@federallife.com.ph Web: http://www.federallifeinsurance.com.ph</small>
+            </td>
+        </tr>
+    </table>
+
+    <h6 class="text-center my-3 font-size-40">ENDORSEMENT FOR ANNUAL PHYSICAL EXAMINATION</h6>
+
+    <table class="font-size-sm-90 w-100">
+        <tr>
+            <td class="w-20 p-2 border-1" valign="top">
+                <table class="w-100">
+                    <tr>
+                        <td class="pb-3">
+                            <b class="d-block">Hosp./Clinic Name</b>
+                            <b class="d-block">Address</b>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <b class="d-block">Telephone No</b>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+            <td class="w-50 p-2 border-1">
+                <table class="w-100">
+                    <tr>
+                        <td class="pb-3">
+                            <p class="mb-0 border-bottom-1 mx-2">
+                                <b class="d-block">@Model.providername</b>
+                            </p>
+                            <p class="mb-0 border-bottom-1 mx-2">
+                                <b class="d-block">@Model.streetaddress ,@Model.cityname, @Model.provincename </b>
+                            </p>
+                            <p class="mb-0">
+                                <b class="d-block">&nbsp;</b>
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <p class="mb-0 border-bottom-1 mx-2">
+                                <b class="d-block report-input">@Model.telephone</b>
+                            </p>
+
+                        </td>
+                    </tr>
+                </table>
+            </td>
+            <td class="w-30 p-2 border-1" valign="top">
+                <table class="w-100">
+                    <tr>
+                        <td class="w-50">
+                            <b class="d-block">Control No.</b>
+                        </td>
+                        <td class="w-50  border-bottom-1">
+                            <b class="mb-0 text-danger report-input">@Model.controlno</b>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="w-50">
+                            <b class="d-block">Date</b>
+                        </td>
+                        <td class="w-50  border-bottom-1">
+                            <b class="mb-0 report-input">@Convert.ToDateTime(Model.loadate).ToString("MM/dd/yyyy")</b>
+                        </td>
+                        <td class="w-50  ">
+                            <b class="mb-0 report-input">&nbsp;</b>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="w-50 pt-3">
+                            <b class="d-block">Valid Until</b>
+                        </td>
+                        <td class="w-50 pt-3  border-bottom-1">
+                            <b class="mb-0 report-input">@Convert.ToDateTime(Model.datedue).ToString("MM/dd/yyyy")</b>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td class="w-20 p-2" valign="top">
+                <table class="w-100">
+                    <tr>
+                        <td>
+                            <b class="d-block">Company</b>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+            <td class="w-20 p-2" valign="top">
+                <table class="w-100">
+                    <tr>
+                        <td>
+                            <p class="mb-0 border-bottom-1">
+                                <b class="d-block">@Model.companyname</b>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <table class="w-100 mt-2">
+        <tr>
+            <td class="px-3">
+                <table class="w-100">
+                    <tr>
+                        <th class="text-center w-20">Member ID</th>
+                        <th class="text-center w-40">Member Name</th>
+                        <th class="text-center w-20">Age/Gender</th>
+                        <th class="text-center w-10">Birthdate</th>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <div class="divider"></div>
+    <div class="divider" style="margin-top: 1px;"></div>
+
+    <!-- BODY -->
+
+    <table class="w-100 mt-2">
+        <tr>
+            <td class="px-3">
+                <table class="w-100">
+                    <tr>
+                        <td class="w-20">@Model.memberno</td>
+                        <td class="w-40">@Model.membername</td>
+                        <td class="w-20">@Model.age / @Model.gender</td>
+                        <td class="w-10">@Convert.ToDateTime(Model.birthdate).ToString("MM/dd/yyyy")</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <!-- END BODY -->
+
+    <table class="w-100 mt-4">
+        <tr>
+            <td class="w-70 py-1 border-1 px-2" valign="top">
+                <table class="w-100">
+                    <tr>
+                        <th class="w-100 pb-2" colspan="2">APE PACKAGE:</th>
+                    </tr>
+                    <tr>
+                        <td class="w-30">Physical Examination</td>
+                        <td class="w-40">ECG for 35 y/o & above</td>
+                    </tr>
+                    <tr>
+                        <td class="w-30">Chest X-ray</td>
+                        <td class="w-40">Pap Smear for 35 y/o & above</td>
+                    </tr>
+                    <tr>
+                        <td class="w-30">CBC</td>
+                    </tr>
+                    <tr>
+                        <td class="w-30">Routine Urinalysis</td>
+                    </tr>
+                    <tr>
+                        <td class="w-30">Stool Exam</td>
+                    </tr>
+                </table>
+            </td>
+            <td valign="top" class="border-1">
+                <table class="w-100">
+                    <tr>
+                        <th valign="top" class="border-bottom-1 pb-3 px-1 pt-1">OTHERS:</th>
+                    </tr>
+                    <tr>
+                        <td class="border-bottom-1">&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td class="border-bottom-1">&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td class="border-bottom-1">&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td class="border-bottom-1">&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td class="">&nbsp;</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <table class="w-100 mt-2">
+        <tr>
+            <th class="w-20 p-1" valign="top">
+                Remarks
+            </th>
+            <td valign="top" class="p-1 border-bottom-1">
+                @Model.remarks
+            </td>
+        </tr>
+    </table>
+
+    <table class="w-100 mt-3">
+        <tr>
+            <td valign="top" class="p-2 border-1">
+                <table class="w-100">
+                    <tr>
+                        <td class="w-20" valign="top">
+                            <small><b>Note to Clinic/Hospital:</b></small>
+                        </td>
+                        <td>
+                            <small class="d-block text-justify">
+                                <i>Please see attach copy of this endorsement to your billing statement. Only those members endorsed and those medical test  mentioned  above shall be valid for payment. Kindly forward to Insular Health Care, Inc. within 60 days from date of availment.</i>
+                            </small>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <table class="w-100 mt-2">
+        <tr>
+            <th class="p-1" valign="top">
+                Prepared by:
+            </th>
+        </tr>
+        <tr>
+            <td class=" pt-5 ">
+                <span class=" border-bottom-1 mx-2">
+                    @Model.preparedbyname
+                </span>
+            </td>
+        </tr>
+    </table>
+    @*@if (!ProdHelper.IsDemo())
+        {
+            <div class="text-right p-2 ">
+                <img src="@Html.Raw(Server.MapPath("~/Assets/reports/insular-kalinga.png"))" style="height: 30px;" />
+
+            </div>
+        }*@
+    @*<div class="text-right p-2 ">
+        <img src="@Html.Raw(Server.MapPath("~/Assets/reports/insular-kalinga.png"))" style="height: 30px;" />
+
+    </div>*@
+    <!-- FOOTER -->
+
+
+</body>
+</html>

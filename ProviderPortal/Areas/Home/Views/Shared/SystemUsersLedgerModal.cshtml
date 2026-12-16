@@ -1,0 +1,55 @@
+﻿<div class="modal fade" tabindex="-1" role="dialog" id="modalSystemUsersLedger" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    System Users Ledger
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">×</span> </button>
+            </div>
+            <div class="modal-body p-3">
+                <div class="row no-gutters align-items-center">
+                    <div class="col-xl-12 col-lg-12 k-margin-b-20-tablet-and-mobile to-extend">
+                        <div class="row no-gutters align-items-center" id="searchSystemUsers">
+                            <div class="col-xl-2 col-lg-2 k-margin-b-20-tablet-and-mobile pr-0">
+                                <div class="kt-input-icon kt-input-icon--left">
+                                    <input type="text" class="form-control search-input-custom form-control-sm form-control-select-sm" placeholder="User Name" id="txtSystemUserName" autocomplete="off">
+                                    <span class="kt-input-icon__icon kt-input-icon__icon--left">
+                                        <span><i class="la la-search"></i></span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-2 k-margin-b-20-tablet-and-mobile pr-0 pl-2">
+                                <select class="form-control form-control-sm form-control-select-sm bootstrap-select selectpicker" id="drpSystemUserStatus">
+                                    <option value="0">All Status</option>
+                                    <option value="1">ACTIVE</option>
+                                    <option value="2">INACTIVE</option>
+                                </select>
+                            </div>
+                            @*<div class="col-xl-2 col-lg-2 k-margin-b-20-tablet-and-mobile pr-0 pl-2">
+                                <select class="form-control form-control-sm form-control-select-sm bootstrap-select selectpicker" id="drpDepartment" data-size="5">
+                                    <option value="0">All Department</option>
+                                </select>
+                            </div>*@
+                            <div class="col-xl-8 col-lg-8 mt-xl-0 mt-lg-1 k-margin-b-20-tablet-and-mobile d-flex justify-content-end">
+                                <div class="k-form__group k-form__group--inline ml-1">
+                                    <button class="btn btn-sm btn-primary text-nowrap" id="btnResetSearch" data-toggle="tooltip" title="Reset Query">
+                                        <i class="la la-refresh"></i>
+                                    </button>
+                                </div>
+                                <div class="k-form__group k-form__group--inline ml-1" data-toggle="tooltip" data-placement="top" title="Create New System User">
+                                    <button id="btnCreateSystemUser" class="btn btn-sm text-nowrap collapsed btn-primary">
+                                        <span><i class="flaticon2-add-1 p-0"></i></span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="k-portlet__body k-portlet__body--fit pt-2">
+                    <div class="k_datatable" id="dtSystemUsers"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

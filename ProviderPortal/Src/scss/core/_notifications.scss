@@ -1,0 +1,83 @@
+﻿#general-notifications .fa-bell {
+    color: white;
+}
+
+#general-notifications.show .fa-bell {
+    color: #ffac1f;
+}
+
+#general-notifications .kt-head {
+    background: #026642;
+}
+
+#general-notifications .kt-head::after {
+    content: "";
+    display: block;
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background: url(../../../Assets/Images/img_accent_header.png) no-repeat left;
+    opacity: .6
+}
+
+#general-notifications a.kt-notification__item:hover {
+    background-color: var(--color-periwinkle-gray);
+}
+
+#general-notifications a.kt-notification__item::after {
+    transition: 0.2s;
+}
+
+.pseudo-after-no-content::after {
+    content: none !important;
+}
+
+.pseudo-after-rotate-90::after {
+    -webkit-transform: rotate(90deg);
+    -moz-transform: rotate(90deg);
+    -o-transform: rotate(90deg);
+    -ms-transform: rotate(90deg);
+    transform: rotate(90deg);
+    transition: 0.2s;
+}
+
+@keyframes ripple-sm {
+    0% {
+        transform: scale(0.6);
+    }
+
+    55% {
+        transform: scale(1);
+        opacity: 0.65;
+    }
+
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+#general-notifications .kt-header__topbar-icon.custom__new_notification::after,
+#general-notifications .kt-header__topbar-icon.custom__new_notification::before {
+    content: '';
+    display: block;
+    position: absolute;
+    left: 10px;
+    top: 3px;
+    height: 35px;
+    width: 35px;
+    border-radius: 50%;
+    border: 2px solid #FCD6E3;
+}
+
+#general-notifications .kt-header__topbar-icon.custom__new_notification::after {
+    background: transparent !important;
+}
+
+#general-notifications .kt-header__topbar-icon.custom__new_notification::before {
+    animation: ripple-sm 1s linear infinite;
+}
+
+#general-notifications .kt-header__topbar-icon.custom__new_notification:hover::before {
+    animation: ripple-sm 1s linear infinite;
+}

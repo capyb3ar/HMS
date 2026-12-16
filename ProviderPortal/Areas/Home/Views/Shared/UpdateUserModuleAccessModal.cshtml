@@ -1,0 +1,65 @@
+﻿<div class="modal fade" tabindex="-1" id="updateModuleTemplateModal" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header py-2">
+                <h5 class="modal-title text-center">
+                    Updating User Accessibility
+                </h5>
+                <a class="close" aria-label="Close" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span>
+                </a>
+            </div>
+            <div class="modal-body bg-snow p-3">
+                <div class="row">
+                    <div class="col-lg-4 pr-2">
+                        <div class="card  h-100">
+                            <div class="card-header kt-bg-brand">
+                                <h5 class="text-white mb-0">Module Name</h5>
+                            </div>
+                            <div class="card-body p-0 bg-off-white">
+                                <div class="kt-portlet__body container-scroll" style="height: calc(63vh + 48px);">
+                                    <ul class="list-group list-group-selection list-hover-astra" id="moduleNameContainer">
+                                        <li><p class="text-center m-0 py-3">No records to show</p></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-8 pl-2">
+                        <div class="custom-card shadow-sm h-100">
+                            <div class="card-header kt-bg-brand">
+                                <h5 class="text-white mb-0">Module Access Features</h5>
+                            </div>
+                            <div class="card-body p-0 bg-off-white">
+                                <div class="kt-portlet__body container-scroll" style="height:63vh;">
+                                    <ul class="list-group list-group-selection list-hover-astra" id="moduleFeatureContainer">
+                                        <li><p class="text-center m-0 py-3">No records to show</p></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-white">
+
+                                <div class="row no-gutters justify-content-end">
+                                    <div class="col-lg-8 text-right">
+                                        <button id="btnUserFeatureMarkAll" type="button" data-control="mark-all" class="btn-sm btn btn-primary kt-font-bolder">
+                                            <i class="la la-check-circle"></i>
+                                            Mark All    Access Features
+                                        </button>
+                                        <button id="btnUserFeatureClearMarker" type="button" data-control="clear-all" class="btn-sm btn btn-primary kt-font-bolder">
+                                            <i class="la la-circle"></i>
+                                            Clear Marker
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer py-2 justify-content-between">
+                <button id="btnCancel" type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cancel</button>
+                <button id="btnSubmit" type="button" class="btn btn-save btn-sm"><i class="la la-save"></i>Save (F8)</button>
+            </div>
+        </div>
+    </div>
+</div>

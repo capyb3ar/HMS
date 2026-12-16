@@ -1,0 +1,64 @@
+﻿<div class="modal fade formModal" id="loaRequestProfileAddImageModal" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header py-2">
+                <p class="modal-title kt-font-lg">
+                    Add Image
+                </p>
+            </div>
+
+            <form class="mas-form" method="post" action="/alarmcenter/loa/save-attachment" id="frmAttachFile">
+                <div class="modal-body">
+
+                            <div class="row no-gutters align-items-center mb-1">
+                                <div class="col-lg-4 col-sm-12 mb-0">
+                                    <div class="row no-gutters">
+                                        <label class="col-9 p-0 m-0">
+                                            Image Category
+                                        </label>
+                                        <span class="col-2 py-0 pl-4 m-0 pull-right">:</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-8 col-sm-12 pl-2 mb-0 mas-required">
+                                    <select name="attachmenttype" class="form-control bootstrap-select form-control-sm form-control-select-sm selectpicker" id="drpAttachmentType" data-size="5">
+                                        <option value="0">Attachment Type</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="kt-portlet kt-profile mb-0  text-center">
+                                <div class="kt-profile__content" style="cursor:pointer;">
+                                        <div class="col-md-12">
+                                            <div class="custom-dropzone" id="formUploadSystemUserProfileModal" style="width:100%;" enctype="multipart/form-data">
+                                                <div class="dropzone-msg dz-message needsclick">
+                                                    <i class="la la-file-image-o la-4x"></i>
+                                                    <h3 class="dropzone-msg-title">
+                                                        Drag you file here or click to browse
+                                                    </h3>
+                                                    <span class="dropzone-msg-desc">Only JPEG and PNG files are allowed for upload.</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                </div>
+                            </div>
+
+
+
+                </div>
+</form>
+
+            <div class="modal-footer py-2 justify-content-between">
+                <button type="button" id="btnCancel" data-dismiss="modal" class="btn btn-secondary btn-sm" tabindex="0">Cancel</button>
+                <div>
+                    <button type="submit" id="btnUploadUserProfile" class="btn btn-sm btn-save"> <i class="la la-save"></i>Proceed</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+

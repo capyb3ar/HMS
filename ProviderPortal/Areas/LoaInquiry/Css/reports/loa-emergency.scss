@@ -1,0 +1,29 @@
+﻿@import 'base-report';
+
+* {
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+$font-size: 11px;
+
+body {
+    font-size: $font-size;
+    letter-spacing: 1px;
+}
+
+th {
+    font-size: $font-size !important;
+
+    > span {
+        font-size: $font-size !important;
+    }
+}
+
+.report-input {
+    font-family: 'Arial Narrow', Arial, sans-serif !important,
+}
+
+.font-fam-times {
+    font-family: 'Times New Roman' !important;
+}

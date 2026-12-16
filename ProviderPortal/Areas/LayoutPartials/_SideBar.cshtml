@@ -1,0 +1,123 @@
+﻿@model TccProviderNetwork.Areas.Home.Models.AuthModel.UserLoggedIn
+
+@{ 
+    ViewBag.ProjectName = @System.Configuration.ConfigurationManager.AppSettings["projectname"];
+    ViewBag.Version = @System.Configuration.ConfigurationManager.AppSettings["version"];
+    Random random = new Random();
+}
+
+<div class="kt-aside kt-aside--fixed p-0 " id="kt_aside">
+    <div class="kt-aside__head px-4 pt-4">
+        <div class="aside-profile">
+            <div class="aside-picture">
+                @{
+                    try
+                    {
+                        if (Model.profileurl.ToString() == "")
+                        {
+                            //<img class="" alt="@Model.nickname" src="@Url.Content("~/Assets/Images/default_profile.png")" id="sidebarProfilePicture" />
+                            <img class="" src="@Url.Content("~/Assets/Images/default_profile.png")" id="sidebarProfilePicture" />
+                        }
+                        else
+                        {
+                            @*<img class="" alt="@Model.nickname" src="@Model.profileurl?c=@random.Next(10000, 99999).ToString()" id="sidebarProfilePicture" />*@
+                            <img class="" src="@Model.profileurl?c=@random.Next(10000, 99999).ToString()" id="sidebarProfilePicture" />
+                        }
+                    }
+                    catch (Exception)
+                    {
+
+                    }
+                }
+            </div>
+            <div class="aside-info">
+                <div class="aside-info">
+                    <h5 class="kt-aside__title kt-font-bolder">@Model.fullname</h5>
+                    @*<p class="m-0">@Model.username</p>*@
+                </div>
+            </div>
+        </div>
+        <a href="#" class="btn btn-sm btn-icon btn-hover-metal align-self-start" id="kt_aside_close"><i class="flaticon2-delete"></i></a>
+    </div>
+
+    <div class="aside-h-separator">
+        <span></span>
+    </div>
+
+    <div class="kt-aside__body">
+        <!-- begin:: Aside Menu -->
+        <div class="kt-aside-menu-wrapper" id="k_aside_menu_wrapper">
+            <div id="k_aside_menu" class="kt-aside-menu m-0" data-kmenu-vertical="1" data-kmenu-scroll="0">
+                <ul class="kt-menu__nav pl-4">
+                    <li class="kt-menu__item " aria-haspopup="true">
+                        <a class="kt-menu__link " id="btnUserProfile">
+                            <i class="kt-menu__link-icon flaticon2-user-outline-symbol"></i> <span class="kt-menu__link-text">View My Profile</span>
+                        </a>
+                    </li>
+                    <li class="kt-menu__item " aria-haspopup="true">
+                        <a class="kt-menu__link " id="btnChangeProfilePicture">
+                            <i class="kt-menu__link-icon flaticon2-image-file"></i> <span class="kt-menu__link-text">Change Profile Picture</span>
+                        </a>
+                    </li>
+                    <li class="kt-menu__item provider-list" aria-haspopup="true">
+                        <a class="kt-menu__link " id="btnListOfHospitals">
+                            <i class="kt-menu__link-icon flaticon2-image-file"></i> <span class="kt-menu__link-text">List of Providers</span>
+                        </a>
+                    </li>
+                    <li class="kt-menu__item " aria-haspopup="true">
+                        <a class="kt-menu__link " id="btnChangePassword">
+                            <i class="kt-menu__link-icon flaticon2-lock"></i> <span class="kt-menu__link-text">Change Password</span>
+                        </a>
+                    </li>
+                    @*<li class="kt-menu__item " aria-haspopup="true">
+            <a class="kt-menu__link " id="btnLoaStatistics">
+                <i class="kt-menu__link-icon flaticon2-calendar-3"></i> <span class="kt-menu__link-text">LOA Statistics</span>
+            </a>
+        </li>*@
+                    @*<li class="kt-menu__item " aria-haspopup="true">
+            <a class="kt-menu__link " id="btnSwornStatement">
+                <i class="kt-menu__link-icon flaticon2-email"></i> <span class="kt-menu__link-text">View and Upload Sworn Statement</span>
+            </a>
+        </li>*@
+                    @*<li class="kt-menu__item " aria-haspopup="true">
+            <a class="kt-menu__link " id="btnDownloadACAForm">
+                <i class="kt-menu__link-icon flaticon2-download-2"></i> <span class="kt-menu__link-text">Download ACA Form</span>
+            </a>
+        </li>*@
+                    @*<li class="kt-menu__item " aria-haspopup="true">
+            <a class="kt-menu__link " id="btnUpdateContactDetails">
+                <i class="kt-menu__link-icon flaticon2-list-2"></i> <span class="kt-menu__link-text">Update Contact Details</span>
+            </a>
+        </li>*@
+                    @*<li class="kt-menu__item " aria-haspopup="true">
+            <a class="kt-menu__link " id="btnBankDetails">
+                <i class="kt-menu__link-icon flaticon2-list-2"></i> <span class="kt-menu__link-text">View and Update Bank Details</span>
+            </a>
+        </li>*@
+                </ul>
+                @*<ul class="kt-menu__nav pl-4">
+            <li class="kt-menu__item " aria-haspopup="true">
+                <a class="kt-menu__link " id="btnSystemUsers">
+                    <i class="kt-menu__link-icon flaticon2-user-outline-symbol"></i> <span class="kt-menu__link-text">System Users Ledger</span>
+                </a>
+            </li>
+            <li class="kt-menu__item " aria-haspopup="true">
+                <a class="kt-menu__link " id="btnChangeEmail">
+                    <i class="kt-menu__link-icon flaticon2-email"></i> <span class="kt-menu__link-text">Change E-mail address</span>
+                </a>
+            </li>
+         
+        </ul>*@
+                <div class="px-4">
+                    <a href="#" class="btn btn-brand px-4 btn-sm" id="btnSignOut">Sign Out</a>
+                </div>
+            </div>
+        </div>
+        <!-- end:: Aside Menu -->
+    </div>
+    <div class="kt-aside__footer text-right">
+        @*<img src="~/Assets/Icons/logo_watermark.png" style="width:300px">
+        <small class="pr-2" style="color:#C5251C">www.generali.com.ph</small>*@
+        @*@ViewData["ProjectName"] - @ViewData["Version"]*@
+    </div>
+</div>

@@ -1,0 +1,44 @@
+﻿@model TccProviderNetwork.Areas.Framework.Models.ErrorModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, shrink-to-fit=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <title>Error </title>
+    <link rel="shortcut icon" href="~/Assets/Images/favicon-logo.png" />
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,600,700&amp;lang=en" />
+
+    <!-- Keen Styles -->
+    <link href="~/Assets/Keen/vendors/vendors.bundle.css" rel="stylesheet" />
+    <link href="~/Assets/Keen/theme/style.bundle.css" rel="stylesheet" />
+    <link href="~/Assets/Keen/skins/header/navy.css" rel="stylesheet" />
+
+    <!-- Vendor Styles -->
+    @* Bundle URL with our own version: the auto ?v= content hash is random Base64 and can trip the OCI WAF *@
+    <link href="@BundleTable.Bundles.ResolveBundleUrl("~/bundles/css/vendors", false)?v=@System.Configuration.ConfigurationManager.AppSettings["version"]" rel="stylesheet" />
+
+    <!-- Custom Global Styles -->
+    <link href="~/Assets/Css/main.css?v=@System.Configuration.ConfigurationManager.AppSettings["version"]" rel="stylesheet" />
+
+</head>
+<body>
+    <div class="container" style="margin-top: 5.4rem;">
+        <div class="card shadow-sm py-5" style="margin-top: 10vh;">
+            <div class="card-body px-5  text-center">
+
+                <h2 class="kt-font-boldest text-gray">@Model.errortitle</h2>
+                <p class="text-gray px-6 text-center">@Model.errormessage</p>
+                <br />
+                <p class="text-gray px-6 text-center"><b><a href="/">Return to GenPortal</a></b></p>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

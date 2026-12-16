@@ -1,0 +1,53 @@
+﻿@model TccProviderNetwork.Areas.Home.Models.AuthModel.UserLoggedIn
+@{
+    ViewBag.Title = "Dashboard - " + @System.Configuration.ConfigurationManager.AppSettings["projectname"];
+    Layout = "~/Areas/_Layout.cshtml";
+}
+
+@section styles{
+    @*<link href="~/Assets/Css/dashboard.css?v=@System.Configuration.ConfigurationManager.AppSettings["version"]" rel="stylesheet" />*@
+}
+
+@section scripts{
+
+    @if (HttpContext.Current.IsDebuggingEnabled == true)
+    {
+        <script defer src="~/Areas/Framework/Scripts/Shared/hub-manager.js"></script>
+        @*<script defer src="~/Areas/Home/Scripts/tab-dashboard.js"></script>*@
+        <script defer src="~/Areas/MemberSearch/Scripts/member-search.js"></script>
+        <script defer src="~/Areas/RequestLoa/Scripts/request-loa-ledger.js"></script>
+        <script defer src="~/Areas/LoaInquiry/Scripts/loa-inquiry-ledger.js"></script>
+        <script defer src="~/Areas/Globals/Scripts/globals.js"></script>
+
+    }
+    else
+    {
+        <script defer type="module" src="~/Areas/Home/Scripts/index.min.js?v=@System.Configuration.ConfigurationManager.AppSettings["version"]"></script>
+    }
+
+}
+
+<div class="tab-content" id="tabContentDashboard">
+    <div class="tab-pane fade active show" id="tabDashboard" role="tabpanel">
+        @Html.Partial("~/Areas/MemberSearch/Views/TabMemberSearch.cshtml")
+    </div>
+    <div class="tab-pane fade" id="tabRequestLoa" role="tabpanel">
+        @Html.Partial("~/Areas/RequestLoa/Views/TabRequestLoa.cshtml")
+    </div>
+    <div class="tab-pane fade" id="tabLoaInquiry" role="tabpanel">
+        @Html.Partial("~/Areas/LoaInquiry/Views/TabLoaInquiry.cshtml")
+    </div>
+</div>
+
+
+
+@section modals {
+    @Html.Partial("~/Areas/Globals/Views/Modals/ModalBankDetails.cshtml")
+    @Html.Partial("~/Areas/Globals/Views/Modals/ModalBankDetailsCreateAttachment.cshtml")
+    @Html.Partial("~/Areas/Globals/Views/Modals/ModalUserProfile.cshtml")
+    @Html.Partial("~/Areas/Globals/Views/Modals/ModalLoaStatistics.cshtml")
+    @Html.Partial("~/Areas/Globals/Views/Modals/ModalContactDetails.cshtml")
+    @Html.Partial("~/Areas/Globals/Views/Modals/ModalCreateUpdateContact.cshtml")
+    @Html.Partial("~/Areas/Home/Views/Shared/UploadProfilePicture.cshtml")
+    @Html.Partial("~/Areas/Home/Views/Shared/ChangePassword.cshtml")
+}

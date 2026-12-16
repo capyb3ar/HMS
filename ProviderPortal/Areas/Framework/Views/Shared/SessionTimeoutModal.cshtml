@@ -1,0 +1,24 @@
+﻿<div class="modal fade" id="custom-session-timeout" aria-modal="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                @*<button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>*@
+                <h4 class="modal-title">Session Timeout</h4>
+            </div>
+            <div class="modal-body">
+                <p>Your session is about to expire.</p>
+                <p>You are about to be signed out in <span class="countdown-holder">1174s</span> seconds.</p>
+                <div class="progress">
+                    <div class="progress-bar progress-bar-striped countdown-bar active" role="progressbar" style="min-width: 15px; width: 98%;"> <span class="countdown-holder"></span> </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                @using (Html.BeginForm("SignOutUser", "Dashboard", FormMethod.Post, new { @class = "", id = "formLogOut" }))
+                {
+                    <button id="session-timeout-dialog-logout" type="submit" class="btn btn-default">Sign Out</button>
+                }
+                <button id="session-timeout-dialog-keepalive" type="button" class="btn btn-brand" data-dismiss="modal">Stay Connected</button>
+            </div>
+        </div>
+    </div>
+</div>

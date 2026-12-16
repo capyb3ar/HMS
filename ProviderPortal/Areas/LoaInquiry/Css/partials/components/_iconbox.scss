@@ -1,0 +1,14 @@
+.icon-box {
+    .k-iconbox {
+        &:hover {
+            cursor: pointer;
+            background: #f3ae3d;
+            .k-iconbox__title {
+                color: #fff;
+            }
+            i {
+                color: #fff;
+            }
+        }
+    }
+}

@@ -1,0 +1,9 @@
+﻿.loa-table-row {
+    display: flex;
+}
+
+.test {
+    display: flex;
+    justify-content: space-between;
+    background-color: green;
+}

@@ -1,0 +1,193 @@
+﻿<div class="modal fade" id="createUpdateUserModal" data-backdrop="static">
+    <div class="modal-dialog modal-md modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header py-2">
+                <h5 class="modal-title" id="modalTitle">Creating User</h5>
+                <a href="#" id="btnTopCloseModal" class="close close-modal" aria-label="Close">
+                    <span>&times;</span>
+                </a>
+            </div>
+            <form class="mas-form" method="post" action="/home/sysusers/save" enctype="multipart/form-data" id="formCreateUpdateUser">
+                <div class="modal-body modal-body-fit p-4 bg-snow">
+                    <div class="custom-card shadow">
+
+                        <div class="card-body p-4">
+                            <div class="row my-0 pb-0 align-items-start">
+                                <div class="col-md-9 mt-1">
+                                    <div class="row no-gutters align-items-center mb-1">
+                                        <div class="form-group form-group-md col-lg-4 col-sm-12 mb-0">
+                                            <label class="col-9 p-0 m-0">User Code</label>
+                                            <span class="col-2 p-0 m-0 pull-right">:</span>
+                                        </div>
+                                        <div class="form-group form-group-md col-lg-8 col-sm-12 mb-0 mas-required">
+                                            <input type="text" name="usercode" class="form-control form-control-sm" id="txtUserCode" autocomplete="off" maxlength="20" tabindex="0" readonly/>
+                                        </div>
+                                    </div>
+
+                                    <div class="row no-gutters align-items-center mb-1">
+                                        <div class="form-group form-group-md col-lg-4 col-sm-12 mb-0">
+                                            <label class="col-9 p-0 m-0">Nick Name</label>
+                                            <span class="col-2 p-0 m-0 pull-right">:</span>
+                                        </div>
+                                        <div class="form-group form-group-md col-lg-8 col-sm-12 mb-0 mas-required">
+                                            <input type="text" name="nickname" class="form-control form-control-sm" id="txtNickName" autocomplete="off" maxlength="10" tabindex="0" />
+                                        </div>
+                                    </div>
+
+                                    <div class="row no-gutters align-items-center mb-1">
+                                        <div class="form-group form-group-md col-lg-4 col-sm-12 mb-0">
+                                            <label class="col-9 p-0 m-0">User Name</label>
+                                            <span class="col-2 p-0 m-0 pull-right">:</span>
+                                        </div>
+                                        <div class="form-group form-group-md col-lg-8 col-sm-12 mb-0 mas-required">
+                                            <input type="text" name="username" class="form-control form-control-sm" id="txtUserName" autocomplete="off" maxlength="100" tabindex="0" />
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="kt-profile">
+                                        <div class="kt-profile__content m-0 p-0 border-0">
+                                            <div class="kt-profile__main justify-content-center">
+                                                <div class="kt-profile__main-pic mr-2">
+                                                    <img id="imgSystemUserProfile" style="border-radius:50%; width: 100px; height: 100px;" />
+                                                    <a id="aUploadProfile" class="kt-profile__main-pic-upload">
+                                                        <i class="flaticon-photo-camera"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-gutters align-items-center mb-1">
+                                <div class="form-group form-group-md col-lg-3 col-sm-12 mb-0">
+                                    <label class="col-9 p-0 m-0">Department</label>
+                                    <span class="col-2 p-0 m-0 pull-right">:</span>
+                                </div>
+                                <div class="form-group form-group-md col-lg-9 col-sm-12 mb-0 mas-required">
+                                    <input type="text" name="department" class="form-control form-control-sm" id="txtDepartment" autocomplete="off" maxlength="50" tabindex="0" />
+                                </div>
+                            </div>
+
+                            <div class="row no-gutters align-items-center mb-1">
+                                <div class="form-group form-group-md col-lg-3 col-sm-12 mb-0">
+                                    <label class="col-9 p-0 m-0">Designation</label>
+                                    <span class="col-2 p-0 m-0 pull-right">:</span>
+                                </div>
+                                <div class="form-group form-group-md col-lg-9 col-sm-12 mb-0 mas-required">
+                                    <input type="text" name="designation" class="form-control form-control-sm" id="txtDesignation" autocomplete="off" maxlength="50" tabindex="0" />
+                                </div>
+                            </div>
+
+                            <div class="row no-gutters align-items-center mb-1">
+                                <div class="form-group form-group-md col-lg-3 col-sm-12 mb-0">
+                                    <label class="col-9 p-0 m-0">Email Address</label>
+                                    <span class="col-2 p-0 m-0 pull-right">:</span>
+                                </div>
+                                <div class="form-group form-group-md col-lg-9 col-sm-12 mb-0 mas-required">
+                                    <input type="email" name="emailadd" class="form-control form-control-sm" id="txtEmailAdd" autocomplete="off" maxlength="50" tabindex="0" />
+                                </div>
+                            </div>
+
+                            <div class="row no-gutters align-items-center mb-1">
+                                <div class="form-group form-group-md col-lg-3 col-sm-12 mb-0">
+                                    <label class="col-9 p-0 m-0">Mobile No</label>
+                                    <span class="col-2 p-0 m-0 pull-right">:</span>
+                                </div>
+                                <div class="form-group form-group-md col-lg-9 col-sm-12 mb-0">
+                                    <input type="text" name="mobileno" class="form-control form-control-sm" id="txtMobileNo" autocomplete="off" maxlength="50" tabindex="0" />
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="custom-card mt-3 shadow" id="passwordContainer">
+
+                        <div class="card-body p-4">
+                            <div id="passwordFields" class="pb-4">
+                                <div class="row no-gutters align-items-center mb-1">
+                                    <div class="form-group form-group-md col-lg-3 col-sm-12 mb-0">
+                                        <label class="col-9 p-0 m-0">Password</label>
+                                        <span class="col-2 p-0 m-0 pull-right">:</span>
+                                    </div>
+                                    <div class="form-group form-group-md col-lg-9 col-sm-12 mb-0">
+
+                                        <div class="k-input-icon k-input-icon--right mas-required">
+                                            <input type="password" name="userpass" class="form-control form-control-sm text-password normalcase" id="txtPassword" autocomplete="off" maxlength="20" tabindex="0" readonly />
+                                            @*<span class="k-input-icon__icon k-input-icon__icon--right">
+                                                <span id="btnShowPassword" class="btn" data-toggle="tooltip" data-placement="top" title="Show Password" data-show="false"><i class="la la-eye" style="font-size:1.2rem;"></i></span>
+                                            </span>*@
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="row no-gutters align-items-center mb-0">
+                                    <div class="form-group form-group-md col-lg-3 col-sm-12 mb-0">
+                                        <label class="col-9 p-0 m-0">Confirm</label>
+                                        <span class="col-2 p-0 m-0 pull-right">:</span>
+                                    </div>
+                                    <div class="form-group form-group-md col-lg-9 col-sm-12 mb-0 mas-required">
+                                        <div class="k-input-icon k-input-icon--right">
+                                            <input type="password" name="confirmuserpass" class="form-control form-control-sm text-password normalcase" id="txtConfirmPassword" autocomplete="off" maxlength="20" tabindex="0" readonly />
+                                            @*<span class="k-input-icon__icon k-input-icon__icon--right">
+                                                <span id="btnShowConfirmPassword" class="btn" data-toggle="tooltip" data-placement="top" title="Show Password" data-show="false"><i class="la la-eye" style="font-size:1.2rem;"></i></span>
+                                            </span>*@
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-gutters align-items-center mb-0">
+                                <div class="form-group form-group-md col-lg-3 col-sm-12 mb-0">
+                                </div>
+                                <div class="form-group form-group-md col-lg-9 col-sm-12 mb-0">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col-6">
+                                            <label class="k-checkbox k-checkbox--brand">
+                                                <input type="checkbox" name="_strongpassword" id="chckStrongPassword" />
+                                                This user requires a Strong Password <span></span>
+                                            </label>
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="k-checkbox k-checkbox--brand">
+                                                <input type="checkbox" name="_activeuser" id="chckActiveUser" />
+                                                This is an active user account <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-body pt-0 px-4" id="strongPassword">
+                            <div class="alert alert-secondary mb-0">
+                                <div class="alert-icon pr-1"><i class="flaticon-warning text-warning" style="font-size: 3.5rem"></i></div>
+                                <div class="alert-text align-items-center">
+                                    <ul class="m-0" id="ruleContainer">
+                                        <li id="rule1">Minimum of 8 characters</li>
+                                        <li id="rule2">Should not contain part of the User Name or User Code</li>
+                                        <li id="rule3">Should be a combination of UPPERCASE and lowercase letters</li>
+                                        <li id="rule4">Should be a combination of Alpha, Numeric and Special characters</li>
+                                        <li id="rule5">Should not contain any of the following characters: ~`-=\;""''+,.?/ or a space</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <input type="hidden" name="profileurl" id="hiddenProfilePicture" />
+                    <input type="hidden" name="userno" id="hiddenUserNo" value="0" />
+
+                </div>
+                <div class=" modal-footer justify-content-between">
+                    <button type="button" id="btnCancel" class="btn btn-secondary close-modal">Cancel</button>
+                    <button type="submit" id="btnSubmit" class="btn btn-save ml-auto"><i class="la la-save"></i>Save (F8)</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

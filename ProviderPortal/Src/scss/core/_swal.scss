@@ -1,0 +1,39 @@
+﻿.swal2-popup {
+    border-radius: 0;
+    padding: 2rem;
+
+    &.warning {
+        border-top: 8px solid #ffd32b;
+    }
+
+    &.info {
+        border-top: 8px solid #36c4f3;
+    }
+
+    &.question {
+        border-top: 8px solid #87adbd;
+    }
+
+    &.success {
+        border-top: 8px solid #a5dc86;
+    }
+
+
+    .swal2-title {
+        font-weight: 600;
+        font-size: 1.2rem;
+    }
+
+    .swal2-icon.swal2-warning {
+        border-color: #f7c60a;
+        color: #f7c60a;
+    }
+
+    .swal2-content {
+        color: #7e8088;
+    }
+}
+
+.swal2-container {
+    z-index: 11000 !important;
+}

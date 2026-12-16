@@ -1,0 +1,31 @@
+﻿
+- these file contains all the custom config items added to web config.
+
+---------------------------------
+appSettings
+---------------------------------
+<add key="FileUploadFolder" value="D:\uploads\files" />
+<add key="ImageUploadFolder" value="D:\uploads\photos" />
+
+---------------------------------
+system.webServer
+---------------------------------
+<security>
+    <requestFiltering>
+        <requestLimits maxAllowedContentLength="1073741824" />
+    </requestFiltering>
+</security>
+
+---------------------------------
+customized override for model savechanges()
+---------------------------------
+var _entities = this.ChangeTracker.Entries().Where(p => p.State == EntityState.Added || p.State == EntityState.Modified);
+foreach (var _item in _entities) {
+    foreach (var _property in _item.Entity.GetType().GetProperties()) {
+        if (_property.PropertyType.Name.Equals("DateTime")) {
+            var _currentValue = _item.Property(_property.Name).CurrentValue;
+            if (_currentValue.ToString().Equals("1/1/0001 12:00:00 AM"))
+                _item.Property(_property.Name).CurrentValue = DateTime.Parse("1900-01-01 00:00:00");
+        }
+    }
+}

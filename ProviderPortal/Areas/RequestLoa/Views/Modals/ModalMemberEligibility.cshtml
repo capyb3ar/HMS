@@ -1,0 +1,49 @@
+﻿<div class="modal fade formModal" id="memberEligibilityModal" data-backdrop="static" data-keyboard="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document" >
+        <div class="modal-content">
+            <div class="modal-header py-2">
+                <h1 class="modal-title">Member Eligibility</h1>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body p-3">
+                    <div class="row align-items-center" id="searchDataUpdateManager">
+                        <div class="col-xl-12 order-2 order-xl-1">
+                            <div class="row align-items-center no-gutters">
+                                <div class="col-md-3 pr-0 pl-1">
+                                    <div class="kt-form__control">
+                                            <input type="text" class="form-control search-input-custom form-control-sm form-control-select-sm" placeholder="Member Name | Certificate No." data-col-index="2" id="txtMemberName" autocomplete="off">
+                                    </div>
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="col-xl-12 col-lg-12 mt-xl-0 mt-lg-1 kt-margin-b-20-tablet-and-mobile pr-1">
+                                        <div class="d-flex justify-content-end">
+                                            <div class="kt-form__group kt-form__group--inline ml-1">
+                                                <button class="btn btn-sm btn-primary text-nowrap" id="btnResetQuery" data-toggle="tooltip" title="Reset Query">
+                                                    <i class="la la-refresh"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="kt-portlet__body">
+                        <div class="kt-portlet__body kt-portlet__body--fit">
+                            <div class="modal-body modal-body-fit">
+                                <div class="kt_datatable mb-3  mt-1" id="dtMemberEligibility"></div>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+            <div class="modal-footer py-2 justify-content-between">
+                <button type="button" id="btnClose" data-dismiss="modal" class="btn btn-secondary btn-sm" tabindex="0">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+

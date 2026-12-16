@@ -1,0 +1,45 @@
+.view-profile {
+    position: relative;
+    min-width: 0;
+    word-wrap: break-word;
+    background-color: #fff;
+    box-shadow: none !important;
+    border-radius: .25rem;
+    overflow: hidden;
+}
+
+.view-header {
+    padding: 0.5rem 1.25rem;
+    margin-bottom: 0;
+    font-weight: 600;
+    font-size: 1.23em;
+    letter-spacing: 0.7px;
+    color: #7f8498;
+    background: #f3f7f9;
+    background: linear-gradient(0deg, #e4eaef 0%, #f9fafb 61%);
+
+    &.bg-plain {
+        background: #f3f7f9;
+    }
+
+    .view-title {
+        color: $view-title-color;
+        font-size: 1.1em;
+        letter-spacing: 0.5px;
+        margin-bottom: 0;
+        font-weight: 600;
+    }
+    // .btn {
+    //     color: #212529;
+    //     background-color: #d3dae6;
+    //     border-color: #d3dae6;
+    //      i {
+    //         color: #212529;
+    //      }
+    // }
+}
+
+.view-body {
+    background: #fff;
+    padding: 1.25rem;
+}

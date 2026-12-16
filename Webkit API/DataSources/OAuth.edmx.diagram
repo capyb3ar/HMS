@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="5103c160f4bc4369bb116a9bd4ae6429" Name="Diagram1">
+        <EntityTypeShape EntityType="TopLogicAuthProviderModel.C__MigrationHistory" Width="1.5" PointX="0.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="TopLogicAuthProviderModel.AspNetRole" Width="1.5" PointX="0.875" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="TopLogicAuthProviderModel.AspNetUserClaim" Width="1.75" PointX="5.25" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="TopLogicAuthProviderModel.AspNetUserLogin" Width="1.75" PointX="5.25" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="TopLogicAuthProviderModel.AspNetUser" Width="1.5" PointX="3" PointY="1.375" IsExpanded="true" />
+        <AssociationConnector Association="TopLogicAuthProviderModel.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" ManuallyRouted="false" />
+        <AssociationConnector Association="TopLogicAuthProviderModel.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" ManuallyRouted="false" />
+        <AssociationConnector Association="TopLogicAuthProviderModel.AspNetUserRoles" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="TopLogicAuthProviderModel.oauth_clients" Width="1.5" PointX="9.5" PointY="1.375" />
+        <EntityTypeShape EntityType="TopLogicAuthProviderModel.oauth_access_tokens" Width="1.75" PointX="7.375" PointY="1.375" />
+        <AssociationConnector Association="TopLogicAuthProviderModel.FK_oauth_access_tokens_AspNetUsers" />
+        <AssociationConnector Association="TopLogicAuthProviderModel.FK_oauth_access_tokens_oauth_clients" />
+        <EntityTypeShape EntityType="TopLogicAuthProviderModel.exception_logs" Width="2.125" PointX="11.25" PointY="1.375" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

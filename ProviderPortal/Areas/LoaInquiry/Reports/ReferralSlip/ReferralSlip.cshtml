@@ -1,0 +1,336 @@
+﻿@model TccProviderNetwork.Areas.LoaInquiry.Models.LoaInquiryReportsModel.LoaReport
+@using TccProviderNetwork.Helpers
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@Model.loano - LOA Referral Slip</title>
+
+    @if (HttpContext.Current.IsDebuggingEnabled == true)
+    {
+        <link href="~/Content/bootstrap.css" rel="stylesheet" />
+        <link href="~/Areas/LoaInquiry/Css/reports/loa-referral-slip.css" rel="stylesheet" />
+    }
+    else
+    {
+        <link href="@Server.MapPath("~/Content/bootstrap.css")" rel="stylesheet" />
+        <link rel="stylesheet" href="@Server.MapPath("~/Areas/LoaInquiry/Css/reports/loa-referral-slip.css")">
+    }
+
+</head>
+<body>
+    <table class="w-100">
+        <tr>
+            <td class="w-50">
+                <img style="height: 50px" src="@Html.Raw(Server.MapPath("~/Assets/Images/hci_icon.png"))" />
+            </td>
+            <td class="w-50">
+                <img class="float-right" style="height: 50px" src="@Html.Raw(Server.MapPath("~/Assets/Images/microinsurancelogo.png"))" />
+            </td>
+        </tr>
+    </table>
+
+    <div class="mb-3 text-center d-flex justify-content-between">
+        <h5 class="m-0">LETTER OF AUTHORIZATION</h5>
+        <h6>For Out-Patient Services</h6>
+    </div>
+
+    <table class="w-100 mb-2">
+        <tr>
+            <td class="w-15">LOA NO.:</td>
+            <td class="w-15 report-input border-bottom-1 text-center">@Model.loano</td>
+            <td class="w-40"></td>
+            <td class="w-15">Issue Date:</td>
+            <td class="w-15 report-input border-bottom-1 text-center"> @Convert.ToDateTime(Model.dateapproved).ToString("MMM dd, yyyy")</td>
+        </tr>
+        <tr>
+            <td class="w-15 pt-2">Validity Date :</td>
+            <td class="w-15 report-input border-bottom-1 text-center pt-2"> @Convert.ToDateTime(Model.datedue).ToString("MMM dd, yyyy")</td>
+            <td class="w-40 pt-2"></td>
+            <td class="w-15 pt-2">Issued By:</td>
+            <td class="w-15 report-input border-bottom-1 text-center pt-2">@Model.preparedbyname</td>
+        </tr>
+    </table>
+
+    <table class="w-100 mt-0 pt-0 mb-2" border="1">
+        <tr class="w-100">
+            <td class="w-25 px-1" valign="top"><b>Name:</b> <br /> @Model.membername </td>
+            <td class="w-25 px-1" valign="top"><b>Contact No.:</b> <br /> @Model.membermobile</td>
+            <td class="w-25 px-1" valign="top"><b>Gender:</b> <br />@Model.gender</td>
+            <td class="w-25 px-1" valign="top"><b>Age:</b> <br />  @Model.age</td>
+        </tr>
+
+        <tr class="w-100">
+            <td class="w-50 px-1" colspan="2" valign="top"><b>Company Name:</b> <br />@Model.companyname </td>
+            <td class="w-25 px-1" valign="top"><b>POM No.:</b> <br />@Model.cardnumber</td>
+            <td class="w-25 px-1" valign="top"><b>POM Expiry Date:</b> <br />  @Convert.ToDateTime(Model.expiry).ToString("MMM dd, yyyy")</td>
+        </tr>
+
+        <tr class="w-100">
+            <td class="w-25 px-1" valign="top"><b>Clinic/Hospital Name:</b> <br />@Model.providername </td>
+            <td class="w-25 px-1" valign="top"><b>Chief Complaint:</b> <br />@Model.diagnosis</td>
+            <td class="w-25 pr-0 pl-0 " colspan="2" valign="top">
+                <table class="w-100">
+                    <tr class="w-100">
+                        <td class="pb-2 pr-2 w-100" style="border-bottom: 1px solid">
+                            <b>Date of Availment: </b>  @Convert.ToDateTime(Model.dateavailed).ToString("MMM dd, yyyy") <br /><br /><br />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="pb-0"><b>Approved Covered Amount:  <br /></b></td>
+                    </tr>
+                </table>
+
+                <table style="width:100%; border-right: 30px solid #ffffff;">
+                    @if (Model.subclaimtypedesc.Contains("CONSULT"))
+                    {
+                        <tr class="p-0">
+                            <td class="pb-0 pr-0" style="width:36%;">
+                                <b>
+                                    <span style="font-weight: bold; font-size: 18px;">&#x2611;</span> Consultation:
+                                    <br />
+                                </b>
+                            </td>
+                            <td class="pb-0" style="border-bottom: 1px solid;">
+                                @Model.loaamount.ToString("#,##0.00")
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        <tr class="p-0">
+                            <td class="pb-0 pr-0" style="width:36%;">
+                                <b>
+                                    <span style="font-weight: bold;font-size: 18px;">&#x2610;</span> Consultation:
+                                    <br />
+                                </b>
+                            </td>
+                            <td class="p-0" style="border-bottom: 1px solid;">
+                            </td>
+                        </tr>
+
+                    }
+
+                    @if (Model.subclaimtypedesc.Contains("LAB"))
+                    {
+                        <tr class="p-0">
+                            <td class="pb-0 pr-0" style="width:36%;">
+                                <b>
+                                    <span style="font-weight: bold; font-size: 18px;">&#x2611;</span> Laboratory:
+                                    <br />
+                                </b>
+                            </td>
+                            <td class="pb-0" style="border-bottom: 1px solid;">
+                                @Model.loaamount.ToString("#,##0.00")
+                            </td>
+                        </tr>
+
+                    }
+                    else
+                    {
+                        <tr class="p-0">
+                            <td class="pb-0 pr-0" style="width:36%;">
+                                <b>
+                                    <span style="font-weight: bold;font-size: 18px;">&#x2610;</span> Laboratory:
+                                    <br />
+                                </b>
+                            </td>
+                            <td class="p-0" style="border-bottom: 1px solid;">
+                            </td>
+                        </tr>
+                    }
+
+
+                    @if (Model.subclaimtypedesc.Contains("EMERGENCY"))
+                    {
+                        <tr class="p-0">
+                            <td class="pb-0 pr-0" style="width:36%;">
+                                <b>
+                                    <span style="font-weight: bold; font-size: 18px;">&#x2611;</span> Emergency:
+                                    <br />
+                                </b>
+                            </td>
+                            <td class="pb-0" style="border-bottom: 1px solid;">
+                                @Model.loaamount.ToString("#,##0.00")
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        <tr class="p-0">
+                            <td class="pb-0 pr-0" style="width:36%;">
+                                <b>
+                                    <span style="font-weight: bold;font-size: 18px;">&#x2610;</span> Emergency:
+                                    <br />
+                                </b>
+                            </td>
+                            <td class="p-0" style="border-bottom: 1px solid;">
+                            </td>
+                        </tr>
+                    }
+
+
+                    @if (!Model.subclaimtypedesc.Contains("CONSULT") && !Model.subclaimtypedesc.Contains("LAB") && !Model.subclaimtypedesc.Contains("EMERGENCY"))
+                    {
+                        <tr class="p-0">
+                            <td class="pb-0 pr-0" style="width:36%; ">
+                                <b>
+                                    <span style="font-weight: bold; font-size: 18px; color: white;">&#x2611;</span> Others:
+                                    <br />
+                                </b>
+                            </td>
+                            <td style="border-bottom: 1px solid;">
+                                @Model.subclaimtypedesc - @Model.loaamount.ToString("#,##0.00")
+                            </td>
+                        </tr>
+
+                    }
+                    else
+                    {
+                        <tr class="p-0">
+                            <td class="pb-0 pr-0" style="width:36%;">
+                                <b>
+                                    <span style="font-weight: bold; font-size: 18px; color: white;">&#x2610;</span> Others:
+                                    <br />
+                                </b>
+                            </td>
+                            <td class="p-0" style="border-bottom: 1px solid;">
+                            </td>
+                        </tr>
+
+                    }
+
+
+                </table>
+        </tr>
+
+        <tr class="w-100">
+            @if (Model.finaldiagnosis != "")
+            {
+                <td class="w-50 px-1" valign="top" colspan="2" style="padding-bottom: 0 !important;"><b>Diagnosis:</b> <br />@Model.finaldiagnosis</td>
+            }
+            else
+            {
+                <td class="w-50 px-1" valign="top" colspan="2" style="padding-bottom: 90px !important;"><b>Diagnosis:</b> <br />@Model.finaldiagnosis</td>
+            }
+
+            @if (Model.procedures != "")
+            {
+                <td class="w-50 px-1" colspan="2" style="padding-bottom: 70px !important; "><b>Recommendation/Laboratory Procedure:</b> <br />@Model.procedures </td>
+            }
+            else
+            {
+                <td class="w-50 px-1" colspan="2" style="padding-bottom: 90px !important; "><b>Recommendation/Laboratory Procedure: </b>  <br /></td>
+            }
+
+
+        </tr>
+
+        @*<tr class="w-100">
+                <td class="w-50 " colspan="2" valign="top"><b>Parent/Member Printed Name and Signature: <br /></b> @Model.membername</td>
+                <td class="w-50 " colspan="2" valign="top"><b>Attending Physician/Coordinator’s Name and Signature:</b> @Model.doctorname</td>
+            </tr>*@
+    </table>
+
+    <div>
+        <p class="mb-2">
+            <strong>Data Privacy:</strong> Ang seguridad ng iyong personal na impormasyon ay aming prayoridad. Pinoprotektahan
+            namin ang impormasyong ito sa pamamagitan ng pagpapanatili ng mga pisikal, teknikal at organisasyunal
+            na hakbang alinsunod sa Data Privacy Act of 2012 at iba pang mga legal na alituntunin, at sa pamamagitan
+            ng pagsunod sa mga pinakamahusay na kasanayan sa data security.
+        </p>
+        <p class="mb-2">
+            Kung may mga katanungan o alalahanin tungkol sa iyong impormasyon at/o kung paano namin pinoproseso
+            ang iyong personal na data, maaaring bisitahin ang www.mihealthcare.com.ph. o makipag-ugnayan sa amin
+            sa pamamagitan ng pagpapadala ng email sa dpo.mhi@pioneer.com.ph o pagtawag sa +63 2 8812 7777
+            mula 8:30 ng umaga hanggang 5:30 ng gabi, mula Lunes hanggang Biyernes.
+        </p>
+        <p class="mb-2">
+            <strong>Confidentiality Notice:</strong> Ang MHI ay hindi magbubunyag ng anumang impormasyong mula sa pagsusuri ayon
+            sa probisyon ng Data Privacy Act. Gayundin, ginagarantiya ng MHI na ang impormasyong maaaring tumukoy
+            sa iyo ay mananatiling confidential at ibubunyag lamang nang may pahintulot mo o ayon sa hinihingi ng
+            batas.
+        </p>
+        <p>
+            <strong>Undertakings:</strong> Kinikilala ko na ang lahat ng mga procedures na nakalagay sa dokumentong ito ay nagawa
+            na. Pinapangako ko na babayaran ang anumang procedure at professional fees na hindi sinasaklaw ng
+            aking benepisyo at mga probisyon ng MHI. Ang MHI ay walang pananagutan kung sakaling ako ay
+            kinakailangang magbayad na hindi sakop sa aking benepisyo (i.e., exclusions, hindi covered na benepisyo,
+            atbp.).
+        </p>
+    </div>
+
+    <table class="w-100 my-4">
+        <tr>
+            <td class="w-30 px-1">
+                <table class="w-100">
+                    <tr>
+                        <td class="report-input border-bottom-1 text-center">
+                            @Model.membername
+                        </td>
+                    </tr>
+                </table>
+            </td>
+            <td class="w-30 px-1">
+                <table class="w-100">
+                    <tr>
+                        <td class=" border-bottom-1 report-input text-center">
+                            @Model.doctorname
+                        </td>
+                    </tr>
+                </table>
+            </td>
+            <td class="w-30 px-1">
+                <table class="w-100">
+                    <tr>
+                        <td class=" border-bottom-1 text-center">
+                            @DateTime.Now.ToString("MMM dd, yyyy")
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td class="w-30 px-1 text-center">
+                Pangalan at Lagda ng <br />
+                Miyembro
+            </td>
+            <td class="w-30 px-1 text-center">
+                Pangalan at Lagda ng <br />
+                Doctor
+            </td>
+            <td class="w-30 px-1 text-center">
+                Petsa
+            </td>
+        </tr>
+    </table>
+
+    @*<table class="w-100">
+            <tr>
+                <td class="w-70"
+                <div>
+                    <strong>MI HEALTHCARE INC.</strong> <br/>
+                    Pioneer House Makati 108 Paseo de Roxas Legazpi Village <br />
+                    Makati City 1223 Philippines <br />
+                    Tel: +63288-1714 www.pioneer.com.ph • Fax: +63288-1277 • www.mihealthcare.com.ph <br />
+                    This is a system generated form.
+                </div>
+                </td>
+                <td class="w-30">
+                    <div class="text-center">
+                        <img style="height: 25px" src="@Html.Raw(Server.MapPath("~/Assets/Images/signature-abanto.png"))" />
+                        <div>
+                            Rosita R. Abanto <br />
+                            For and on behalf of MI Healthcare Inc.
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </table>*@
+</body>
+</html>

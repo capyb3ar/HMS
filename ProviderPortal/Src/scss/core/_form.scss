@@ -1,0 +1,215 @@
+﻿
+
+
+
+.card {
+    border-radius: 0 !important;
+    box-shadow: 0px 5px 7px 3px rgba(82, 63, 105, 0.08);
+    border: 0;
+
+    .card-header {
+        border-bottom: 0;
+        background-color: $card-color;
+    }
+
+    .card-title {
+        margin-bottom: 0;
+        color: $color-brand;
+        font-weight: 500;
+    }
+
+    .card-body {
+        border: 0;
+    }
+}
+
+.sp-form {
+
+
+    .form-label {
+        font-size: 13px;
+        font-weight: 400;
+        margin-bottom: 0;
+        color: #6d6d6d;
+        font-family: "Poppins";
+
+        &:after {
+            content: ":";
+            display: block;
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding-right: 0.875rem;
+        }
+    }
+
+    .input-group {
+        box-shadow: none !important;
+
+        [class^="la-"],
+        [class*=" la-"] {
+            font-size: 1.2rem;
+        }
+
+        .input-group-text {
+            padding: 0.5rem 0.65rem;
+        }
+    }
+
+    %sp-form-control {
+        box-shadow: none !important;
+        font-family: "Poppins";
+    }
+
+
+    .bootstrap-select.form-control > .dropdown-toggle {
+        @extend %sp-form-control;
+        /*border-color: $color-danger !important;*/
+    }
+
+    .form-control {
+        @extend %sp-form-control;
+
+        &.invalid {
+            border-color: $color-danger !important;
+            background-image: none;
+            /*padding-right: initial;*/
+        }
+
+
+        &[readonly]:not(.tt-hint) {
+            background-color: #f7f8fa !important;
+        }
+    }
+
+    small.invalid {
+        color: $color-danger;
+        font-size: 0.7rem;
+    }
+
+    .bootstrap-select > .dropdown-toggle.btn-light,
+    .bootstrap-select > .dropdown-toggle.btn-secondary {
+
+        &.invalid {
+            border-color: $color-danger !important;
+        }
+        /*border: none;*/
+    }
+
+    .form-subheader {
+        color: $color-brand;
+        font-weight: 600;
+        padding-bottom: 0.75rem;
+    }
+
+    .right-col {
+        .form-label {
+            text-align: right !important;
+            display: block;
+            padding-right: 2rem;
+        }
+    }
+
+    .kt-checkbox {
+        padding-top: 1px;
+    }
+
+    .accordion.accordion-light {
+
+        .card {
+            .card-header {
+                line-height: 1.2;
+
+                .card-title {
+                    background-color: $card-color;
+
+                    &:after {
+                        right: 1rem !important;
+                    }
+
+                    &.collapsed {
+                        background-color: #fff;
+
+                        > i {
+                            color: #a1a8c3;
+                        }
+                    }
+
+                    > i {
+                        margin: 0 0.8rem;
+                        font-size: 1.2rem;
+                        color: $color-brand;
+                    }
+                }
+            }
+
+            .card-body {
+                padding: 1.25rem;
+            }
+        }
+    }
+
+    &.sp-form-viewing {
+        .kt-checkbox.kt-checkbox--brand.kt-checkbox--disabled,
+        .kt-radio.kt-radio--brand.kt-radio--bold > input:disabled ~ span,
+        .kt-checkbox.kt-checkbox--bold > input:disabled ~ span::after,
+        .kt-checkbox.kt-checkbox--bold > input:disabled ~ span {
+            border-color: $color-brand !important;
+            opacity: 1;
+        }
+
+        .kt-radio.kt-radio--brand.kt-radio--bold.kt-radio--solid > input:disabled ~ span:after,
+        .kt-checkbox.kt-checkbox--bold.kt-checkbox--solid > input:disabled ~ span::after {
+            border-color: #fff !important;
+        }
+    }
+
+
+    .caret-required:after {
+        /*Bottom Right Caret*/
+        /*content: '';
+    display: block;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 0 8px 8px;
+    border-color: transparent transparent #fd397a transparent;*/
+        /*Top Right Caret*/
+        content: '';
+        display: block;
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 0 8px 8px 0;
+        border-color: transparent #fd397a transparent transparent;
+        z-index: 1;
+    }
+}
+
+    @media (max-width: 576px) {
+        .sp-form {
+
+            .form-label {
+
+                &:not(:first-of-type) {
+                    margin-top: 0.5rem;
+                }
+
+                &:after {
+                    display: none;
+                }
+            }
+
+            .right-col {
+                .form-label {
+                    text-align: left !important;
+                }
+            }
+        }
+    }

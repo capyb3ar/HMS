@@ -1,0 +1,112 @@
+﻿.modal {
+
+    &.show {
+        padding-right: 0 !important;
+    }
+
+    .modal-dialog {
+
+        .modal-content {
+            border-radius: 0;
+
+            &.modal-content-block::after {
+                content: '';
+                display: block;
+                position: absolute;
+                height: 100%;
+                width: 100%;
+                background: white;
+                opacity: 0.3;
+                transition: opacity 300ms ease;
+            }
+
+            &.modal-profile {
+                .close {
+                    position: absolute;
+                    right: -2rem;
+                    top: 0;
+                    color: #fff;
+                    opacity: 1;
+                    text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+                }
+            }
+
+            .modal-body {
+                background-color: #fafafa;
+            }
+
+            .modal-header {
+                /*border-top-left-radius: 0 !important;*/
+                padding: 0.5rem 1.25rem;
+                /*background-color: #841312;*/
+                .modal-title {
+                    font-size: 1.2rem;
+                    color: #ffac1f;
+                    font-weight: 600;
+                }
+
+                .close {
+                    padding: 0;
+                    margin: 0 -0.3rem 0 auto;
+                }
+            }
+
+            .modal-footer {
+                padding: 0.65rem 1.25rem;
+            }
+        }
+    }
+}
+
+
+
+/*body.modal-open {
+    overflow: hidden !important;
+}*/
+.modal-full {
+    min-width: 100%;
+    margin: 0;
+
+    .modal-content {
+        min-height: 100vh;
+    }
+}
+
+.modal-md {
+    max-width: 65%;
+}
+
+.modal-lg {
+    max-width: 75%;
+}
+
+
+.modal-xl {
+    max-width: 95%;
+}
+
+
+@media (min-width: 1024px) {
+    .modal-xl {
+        max-width: 1000px;
+    }
+
+    .modal-xxl {
+        max-width: 90vw;
+    }
+}
+
+@media (min-width: 1440px) {
+    .modal-xl {
+        max-width: 1000px;
+    }
+
+    .modal-md {
+        max-width: 55%;
+    }
+
+    .modal-lg {
+        max-width: 70%;
+    }
+
+}

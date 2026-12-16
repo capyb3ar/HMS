@@ -1,0 +1,78 @@
+﻿@model TccProviderNetwork.Areas.Home.Models.AuthModel.UserLoggedIn
+@{ 
+    string env = TccProviderNetwork.Helper.Settings.ENVIRONMENT;
+    Random random = new Random();
+    string hostpitalName = Convert.ToInt32(Session["showListOfAccounts"]) == 1 ? Model.providername.Trim() : Session["_PROVIDERNAME"].ToString();
+}
+
+<div class="kt-section">
+    <div class="kt-section__content kt-bg-warning">
+        <div class="header-profile">
+
+            <div class="header-mobile-menu">
+                <button class="btn btn-icon" id="btnMobileAsideToggler"><i class="la la-navicon"></i></button>
+            </div>
+            <div class="header-user">
+
+                <div class="profile-pic-container">
+                    @{
+                        try
+                        {
+                            if (Model.profileurl.ToString() == "")
+                            {
+                                <img class="" alt="@Model.username" src="@Url.Content("~/Assets/Images/default_profile.png")" id="headerProfilePic" />
+                            }
+                            else
+                            {
+                                <img class="" alt="@Model.username" src="@Model.profileurl?c=@random.Next(10000, 99999).ToString()" id="headerProfilePic" />
+                            }
+                        }
+                        catch (Exception)
+                        {
+
+                        }
+                    }
+                    <div class="profile-menu" id="kt_aside_toggler"></div>
+                </div>
+                <div class="profile-info-container">
+                    <h2 class="profile-user-name">@Model.fullname.Trim().ToUpper()</h2>
+                    <p class="profile-user-text middle">@hostpitalName | @Model.username.ToUpper()</p>
+
+                    <p class="profile-user-text ">Last Login <b>@Convert.ToDateTime(Model.lastaccess).ToString("MMMM dd, yyyy hh:mm tt")</b></p>
+                </div>
+            </div>
+
+            <div class="header-logo">
+                <a href="/">
+                    <img src="~/Assets/Images/dashboard-header-logo.png" class="pt-2" alt="">
+                </a>
+            </div>
+
+            <div class="header-tabs">
+                <ul class="nav nav-tabs mb-0" role="tablist" id="headerTabButtons">
+                    <li class="nav-item"> <a class="nav-link active" data-toggle="tab" href="#tabDashboard" role="tab">Search Member</a> </li>
+                    <li class="nav-item"> <a class="nav-link" data-toggle="tab" data-target="#tabRequestLoa" role="tab">View Requested LOA's</a> </li>
+                    <li class="nav-item"> <a class="nav-link" data-toggle="tab" data-target="#tabLoaInquiry" role="tab">LOA Inquiry</a> </li>
+                    <li class="nav-item dropdown" data-toggle="tooltip" data-trigger="hover" title="Notification Center" id="general-notifications">
+                        <a class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" id="drpNotifications">
+                            <span class="kt-header__topbar-icon"><i class="fa fa-bell"></i></span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-fit dropdown-menu-right dropdown-menu-anim dropdown-menu-top-unround dropdown-menu-lg" x-placement="bottom-start">
+                            <form>
+                                <div class="kt-head">
+                                    <h3 class="kt-head__title custom__kt-head-title">
+                                        Notification Center
+                                    </h3>
+                                    <div class="kt-head__sub"><span class="kt-head__desc">All Notifications</span></div>
+                                </div>
+                                <div class="kt-notification kt-margin-t-30 kt-margin-b-20 kt-scroll" data-scroll="true" style="max-height: 370px; min-height: 370px;" id="notifContainer">
+
+                                </div>
+                            </form>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

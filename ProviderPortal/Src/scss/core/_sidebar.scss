@@ -1,0 +1,39 @@
+﻿
+.aside-profile {
+    display: flex;
+    align-items: center;
+
+    .aside-picture {
+        position: relative;
+        padding-right: 15px;
+
+        img {
+            height: 70px;
+            width: 70px;
+            border-radius: 35px;
+            object-fit: cover;
+        }
+    }
+
+
+}
+
+.aside-h-separator {
+    padding: 1rem 1rem 0;
+
+    span {
+        display: block;
+        height: 1px;
+        width: 100%;
+        background-color: #f7f7f7;
+    }
+}
+
+.kt-aside__footer {
+    position: absolute;
+    bottom: 5px;
+    left:15px;
+    color:#c5cbe3;
+}
+
+

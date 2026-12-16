@@ -1,0 +1,88 @@
+$page-status-radius: 0.5rem;
+
+@mixin badge-styles {
+    .badge-danger {
+        background: #e84c4c !important;
+        background: linear-gradient(0deg, #e84c4c 12%, #ff626c 80%, #ff6771 100%) !important;
+        color: #fff !important;
+    }
+
+    .badge-success {
+        background: $badge-success-bg;
+        background: $badge-success-bg;
+        color: #fff;
+    }
+
+    .badge-warning {
+        background: #d69b1f !important;
+        background: linear-gradient(0deg, #d69b1f 12%, #ffb822 80%, #f9c557 100%) !important;
+        color: #fff !important;
+    }
+    /*.badge-info {
+        background: #536be2 !important;
+        background: linear-gradient(0deg, #536be2 12%, #8da6fb 80%, #abb9ff 100%) !important;
+        color: #fff !important;
+    }*/
+    .badge-info {
+        background: $badge-info-bg;
+        background: $badge-info-bg;
+        color: #fff !important;
+    }
+
+    .badge-secondary {
+        background: #cacaca !important;
+        background: linear-gradient(0deg, #cacaca 12%, #e8e8e8 80%, #eef1ee 100%) !important;
+        color: #444 !important;
+    }
+}
+
+.page_status-group {
+    position: relative;
+    display: -webkit-inline-box;
+    display: inline-flex;
+    // vertical-align: middle;
+    border-radius: $page-status-radius;
+    box-shadow: $page-status-group-shadow;
+
+
+    .page__status {
+        display: inline-block;
+        border: none;
+        padding: 0.5rem 0.75rem;
+        background: $page-status-bg;
+        text-align: center;
+        letter-spacing: $page-status-letter-spacing;
+        font-weight: $page-status-font-weight;
+        text-shadow: $page-status-text-shadow;
+
+        &:not(:first-child) {
+            margin-left: -1px;
+        }
+
+        &:last-child {
+            border-top-right-radius: $page-status-radius;
+            border-bottom-right-radius: $page-status-radius;
+        }
+
+        &:first-child {
+            border-top-left-radius: $page-status-radius;
+            border-bottom-left-radius: $page-status-radius;
+        }
+
+        &.status-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 100px;
+            font-weight: 600;
+            text-shadow: 0 0 2px rgba(0, 0, 0, 0.25) !important;
+        }
+
+
+        &.status-label {
+            padding: 0.5rem 1.5rem;
+        }
+    }
+
+    @include badge-styles;
+}

@@ -1,0 +1,188 @@
+﻿<div class="modal fade" id="loaRequestProfileModal">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 900px; max-width: 900px;">
+        <div class="modal-content border-0 rounded-lg">
+            <div class="modal-header p-0">
+                <div class="w-100 d-flex justify-content-between pl-3">
+                    <div class="flex-grow-1">
+                        <p class="modal-title kt-font-lg py-3">
+                            LOA Request
+                        </p>
+                    </div>
+                    <div class="header-tabs mr-3" style="align-self: end;">
+                        <ul class="nav nav-pills nav-tabs-btn mb-0" role="tablist" id="headerTabButtons">
+                            <li class="nav-item"> <a class="nav-link active py-2 cursor-pointer" data-toggle="tab" data-target="#tabLoaRequestDetails" role="tab">Details</a> </li>
+                            <li class="nav-item"> <a class="nav-link py-2 cursor-pointer" data-toggle="tab" data-target="#tabLoaRequestImages" role="tab">Attachments</a> </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body bg-profile p-4" id="details">
+                <!--PERSONAL INFORMATION-->
+                <div class="tab-content">
+                    <div class="tab-pane active show" id="tabLoaRequestDetails" role="tabpanel">
+
+                        <div class="header-box-profile">
+                            <div class="row">
+                                <div class="col-1 pr-0 pl-0">
+                                    <div class="kt-widget-14__thumb text-center pl-4 pt-1">
+                                        <a href="#">
+                                            <img src="../../Assets/Images/default_profile.png" id="imgProfile" class="kt-widget-14__image--landscape" alt="" title="" style="width:55px;border:5px solid white;border-radius:10px">
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="col-10 pt-2 pl-3">
+                                    <h3 class="alert-text kt-font-normal mb-0" id="lblMemberName"></h3>
+                                    <small class="alert-text" id="lblCompanyName"></small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row pl-3 pr-3 pt-3 pb-0">
+
+                            <div class="col-lg-6 col-xl-6 pl-0">
+                                <div class="kt-portlet mb-0 h-100" id="divLOARequestCount">
+
+
+                                    <div class="kt-widget-9__chart mt-0 pt-4 px-4 dotted">
+                                        <div class="row no-gutters bottom-divider pb-0 ">
+                                            <div class="col-md-5">
+                                                <label>Request Number</label>
+                                            </div>
+                                            <div class="col-md-7 text-right">
+                                                <label id="lblRequestNo" class="text-right kt-font-normal kt-font-brand"></label>
+                                            </div>
+                                        </div>
+                                        <div class="row no-gutters bottom-divider pb-0 pt-2">
+                                            <div class="col-md-5">
+                                                <label>Requested on</label>
+                                            </div>
+                                            <div class="col-md-7 text-right">
+                                                <label id="lblRequestedOn" class="text-right kt-font-normal kt-font-brand"></label>
+                                            </div>
+                                        </div>
+                                        <div class="row no-gutters bottom-divider pb-0 pt-2">
+                                            <div class="col-md-5">
+                                                <label>Scheduled Visit on</label>
+                                            </div>
+                                            <div class="col-md-7 text-right">
+                                                <label id="lblScheduledVisitOn" class="text-right kt-font-normal kt-font-brand"></label>
+                                            </div>
+                                        </div>
+                                        <div class="row no-gutters bottom-divider pb-0 pt-2">
+                                            <div class="col-md-5">
+                                                <label>Validity Period</label>
+                                            </div>
+                                            <div class="col-md-7 text-right">
+                                                <label id="lblValidityPeriod" class="text-right kt-font-normal kt-font-brand"></label>
+                                            </div>
+                                        </div>
+                                        <div class="row no-gutters bottom-divider pb-0 pt-2">
+                                            <div class="col-md-5">
+                                                <label>Approval Code</label>
+                                            </div>
+                                            <div class="col-md-7 text-right">
+                                                <label id="lblApprovalCode" class="text-right kt-font-normal kt-font-brand"></label>
+                                            </div>
+                                        </div>
+                                
+                                        <div class="row no-gutters bottom-divider pb-0 pt-2">
+                                            <div class="col-md-5">
+                                                <label>LOA Status</label>
+                                            </div>
+                                            <div class="col-md-7 text-right">
+                                                <label id="lblLoaStatus" class="text-right kt-font-normal kt-font-brand"></label>
+                                            </div>
+                                        </div>
+                                        <div class="row no-gutters bottom-divider pb-2 pt-2">
+                                            <div class="col-md-3">
+                                                <label class="mb-0">Doctor Name</label>
+                                            </div>
+                                            <div class="col-md-9 text-right">
+                                                <label id="lblDoctorName" class="text-right kt-font-normal kt-font-brand mb-0"></label>
+                                            </div>
+                                        </div>
+
+                                        <div class="row no-gutters bottom-divider pb-2 pt-2">
+                                            <div class="col-md-4">
+                                                <label class="mb-0">Reason for Request</label>
+                                            </div>
+                                            <div class="col-md-8 text-right">
+                                                <label id="lblReasonForRequest" class="text-right kt-font-normal kt-font-brand mb-0"></label>
+                                            </div>
+                                        </div>
+                                        <div class="row no-gutters bottom-divider pb-2 pt-2">
+                                            <div class="col-md-5">
+                                                <label class="mb-0">Approved By</label>
+                                            </div>
+                                            <div class="col-md-7 text-right">
+                                                <label id="lblApprovedBy" class="text-right kt-font-normal kt-font-brand mb-0"></label>
+                                            </div>
+                                        </div>
+                                        <div class="row no-gutters bottom-divider pb-2 pt-2">
+                                            <div class="col-md-5">
+                                                <label class="mb-0">Approved Amount</label>
+                                            </div>
+                                            <div class="col-md-7 text-right">
+                                                <label id="lblApprovedAmount" class="text-right kt-font-normal kt-font-brand mb-0"></label>
+                                            </div>
+                                        </div>
+                                        <div class="row no-gutters bottom-divider pb-2 pt-2">
+                                            <div class="col-md-5">
+                                                <label class="mb-0">RFP Number</label>
+                                            </div>
+                                            <div class="col-md-7 text-right">
+                                                <label id="lblRfpNo" class="text-right kt-font-normal kt-font-brand mb-0"></label>
+                                            </div>
+                                        </div>
+                                        <div class="row no-gutters bottom-divider pb-2 pt-2">
+                                            <div class="col-md-5">
+                                                <label class="mb-0" id="lblCaptionChiefComplaint">Chief Complaint</label>
+                                            </div>
+                                            <div class="col-md-7 text-right">
+                                                <label id="lblChiefComplaint" class="text-right kt-font-normal kt-font-brand mb-0"></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-xl-6 pl-0 pr-0">
+                                <div class="kt-portlet mb-0">
+
+
+                                    <div class="kt-widget-9__chart mt-0 p-4">
+
+                                        <div class="view-profile col-12 p-0" style="box-shadow: none !important; background-color: transparent !important;" id="cardDiscussions">
+                                            <div class="view-body pt-0 pb-0" style="height: 100% !important">
+                                                <form class="h-100 position-relative d-flex flex-col justify-content-between" id="formDiscussions" method="POST" action="" style="flex-direction: column !important;">
+                                                    <div id="discussionsContainer" class="k-scroll ps ps--active-y w-100 m-0 p-4" style="height: 330px; overflow:hidden" data-scroll="true">
+                                                    </div>
+                                                    <div class="d-flex flex-row align-items-center position-relative w-100" id="#containerTextArea" style="border-top: 1px solid #DADADA; height: 60px !important;">
+                                                        <textarea style="border: 0 !important; box-shadow: 0 0 0 !important;" class="form-control form-control-sm no-resize mt-2" maxlength="240" rows="3" placeholder="Enter your message here..." name="discussion" id="txtNewDiscussion"></textarea>
+                                                        <button type="button" id="btnSendMessage" class="btn btn-circle btn-icon btn-brand pr-1 mt-auto mb-auto position-absolute" style="right: 0;"><i class="fa-2x flaticon2-paperplane"></i></button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="tabLoaRequestImages" role="tabpanel">
+                     
+                        <div class="k_datatable mb-0" id="dtImages"></div>
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="modal-footer py-2 justify-content-between">
+                <button type="button" id="btnCancel" data-dismiss="modal" class="btn btn-secondary btn-sm" tabindex="0">Close</button>
+                <button type="button" class="btn btn-success btn-sm d-none" id="btnUploadImage" value="2"><i class="la la-upload"></i>Upload Image</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,182 @@
+body {
+    box-sizing: border-box;
+    font-size: 10px;
+    font-family: sans-serif;
+}
+
+
+.grid {
+    display: grid;
+    grid-template-rows: 8vh 92vh;
+    grid-gap: 0;
+}
+
+.header {
+    background: rgb(249,132,31);
+    background: linear-gradient(0deg, rgba(249,132,31,1) 0%, rgba(255,171,31,1) 63%);
+    color: #fff;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+
+    &_logo img {
+        max-width: 60px;
+    }
+
+    &_title {
+        margin: 0;
+    }
+}
+
+.landing {
+
+    &_image {
+        background: url('../../../Assets/Images/img_blurred_background.png') no-repeat center center;
+        background-size: cover;
+    }
+
+    &_container {
+        padding: 0em 10em 4em 10em;
+        /*&:before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            background-color: white;
+            height: 100vh;
+            top: 0;
+            z-index: -90;
+        }*/
+    }
+
+    &_header {
+        margin-left: -0.1em;
+
+        span {
+            padding-left: 2px;
+            border-right: .08em solid;
+            animation: caret 1s steps(1) infinite;
+        }
+
+        @keyframes caret {
+            50% {
+                border-color: transparent;
+            }
+        }
+    }
+
+    &_subheader {
+        /*font-size: 1.27em;*/
+    }
+
+    &_form {
+        padding: 2em 0 0;
+
+        label {
+            font-size: 1.2em;
+        }
+    }
+
+    &_left-panel {
+        background: url('../../../Assets/Images/img_login_background_2.png') no-repeat center center;
+        background-size: 100% 100%;
+        padding: 3rem 5rem 7rem 5rem;
+    }
+
+    &_right-panel {
+        background: url('../../../Assets/Images/Group 154.png') no-repeat center center;
+        background-size: 100% 100%;
+    }
+
+    &_rights {
+        font-size: xx-small;
+        bottom: 5px;
+    }
+}
+
+
+/*.grid * {
+    border: 1px solid #000;
+}*/
+
+
+@media (min-width: 768px) {
+    .landing {
+
+        /*&_image {
+            background: url('../../../Assets/Images/img_blurred_background.png') no-repeat center center;
+            background: url('../SignIn/Images/img_landing.png') no-repeat center center;
+            background-size: cover;
+        }*/
+
+
+        &_wrapper {
+            transform: translateY(15%);
+        }
+    }
+
+    $btn-signin-size: 60px;
+
+    .btn.btn-brand.btn-elevate.btn-sign-in {
+        position: relative;
+        border: none;
+        padding: calc(#{$btn-signin-size} / 2);
+        width: $btn-signin-size;
+        height: $btn-signin-size;
+        border-radius: calc(#{$btn-signin-size} / 2);
+        background: rgb(255,255,255);
+        background: radial-gradient(at top left, white 0%, #fffbf5 18%, #fea727 70%, rgba(242, 103, 69, 0.84) 85%);
+        box-shadow: 0px 1px 20px rgba(255,213,123,0.64), 10px 20px 21px rgba(247, 132, 53, 0.22) !important;
+        transition: all 0.5s ease-in-out;
+
+        i {
+            font-size: 3.0em;
+            position: absolute;
+            left: 49%;
+            top: 50%;
+            transform: translate(-41%, -50%);
+            color: #fff5e6;
+            font-weight: 900;
+            text-shadow: -1px -1px 0px rgb(249,180,74);
+        }
+    }
+
+    .btn.btn-brand.btn-elevate.btn-sign-in:hover,
+    /*.btn.btn-sign-in:focus,*/
+    .btn.btn-brand.btn-elevate.btn-sign-in:active {
+        transform: scale(1.15);
+        box-shadow: -2px 1px 24px rgba(255, 213, 123, 0.34), 10px 29px 36px rgba(247, 132, 53, 0.15) !important;
+    }
+}
+@media (min-width: 1024px) {
+    .landing {
+
+        > .row:first-child {
+            background-size: 20vw;
+        }
+
+        &_wrapper {
+            transform: translateY(10%);
+        }
+    }
+
+}
+@media (min-width: 1300px) {
+    .landing {
+
+        &_container {
+            padding: 3em 10em 6em 10em;
+        }
+
+        &_wrapper {
+            transform: translateY(5%);
+        }
+    }
+}
+
+.font-size-smaller {
+    font-size: smaller;
+}
+
+.sample {
+}
+

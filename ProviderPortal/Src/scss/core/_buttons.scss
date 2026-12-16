@@ -1,0 +1,74 @@
+
+.btn.btn-save {
+    color: #fff;
+    background-color: $color-success;
+    border-color: $color-success;
+    padding-left: 12px;
+}
+
+.btn.btn-save:hover:not(:disabled),
+.btn.btn-save:focus {
+    color: #fff;
+    background-color: darken($color-success, 6%) !important;
+    border-color: darken($color-success, 6%) !important;
+}
+
+.btn.btn-close {
+    color: rgb(65, 82, 111);
+    background-color: #ffffff;
+    border-color: #e1e0ea;
+}
+
+.btn.btn-close:hover:not(:disabled) {
+    color: rgb(65, 82, 111);
+    background-color: rgb(244, 245, 247);
+    border-color: rgb(244, 245, 247);
+}
+
+.btn.btn-close:focus,
+.btn.btn-close:active {
+    color: $color-brand;
+    background-color: #fcebe9;
+    border-color: #fcebe9;
+}
+
+.btn.btn-sm-remove {
+    color: #1d263f;
+    background-color: transparent;
+    border-color: transparent;
+    height: 1.7rem;
+    width: 1.7rem;
+    padding: 0 3px;
+
+    i {
+        font-size: 1.1rem !important;
+    }
+}
+
+.btn.btn-sm-remove:hover:not(:disabled),
+.btn.btn-sm-remove:focus {
+    color: $color-danger;
+
+}
+
+
+.query-advanced-search {
+
+}
+
+
+.btn.view {
+    pointer-events:none;
+}
+
+/* RE-STYLED */
+.btn-hover-metal {
+    background: #0000;
+    color: #66738a;
+}
+
+.btn.btn-label-danger {
+    background-color: #841312;
+    color: #fff;
+    cursor: text !important;
+}

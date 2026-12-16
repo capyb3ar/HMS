@@ -1,0 +1,62 @@
+﻿@model TccProviderNetwork.Areas.LoaInquiry.Models.LoaInquiryReportsModel.LoaReport
+@using TccProviderNetwork.Helpers
+@{
+    Layout = null;
+}
+
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+
+    @if (HttpContext.Current.IsDebuggingEnabled == true)
+    {
+        <link href="~/Content/bootstrap.css" rel="stylesheet" />
+        <link href="~/Areas/LoaInquiry/Css/reports/loa-diagnostic-workup.css" rel="stylesheet" />
+    }
+    else
+    {
+        <link href="@Server.MapPath("~/Content/bootstrap.css")" rel="stylesheet" />
+        <link rel="stylesheet" href="@Server.MapPath("~/Areas/LoaInquiry/Css/reports/loa-diagnostic-workup.css")">
+    }
+
+</head>
+<body>
+
+    <!-- FOOTER -->
+
+
+    <div class="position-relative mt-3">
+        @*@if (ProdHelper.IsDemo())
+        {
+            <div class="position-relative mt-3">
+
+                <small class="d-block">16F Tower 2 Insular Drive Corporate Centre, Insular Life Drive,</small>
+                <small class="d-block">Filinvest Corporate City Alabang, Muntinlupa</small>
+                <small class="d-block">Tel. No. (632) 8823 2230; (632) 8555 5058; +63 917 844 0930</small>
+                <small class="d-block">Http://www.consulting@toplogic.com.ph</small>
+
+            </div>
+        }
+        else
+        {
+            <small class="d-block">2/F Insular Health Care Bldg. 167 Dela Rosa corner Legaspi Sts.,</small>
+            <small class="d-block">Legaspi Village, Makati City 1229, Metroo Manila, Philippines</small>
+            <small class="d-block">Tel. No. (632) 813-01-31 Fax: (632) 813-79-03 Toll Free 1800-10-8177857</small>
+            <small class="d-block">Http://www.insularhealthcare.com.ph</small>
+            <img src="@Html.Raw(Server.MapPath("~/Assets/reports/insular-kalinga-upper.png"))" style="height: 30px; position: absolute; right: 0; bottom: 0;" />
+        }*@
+
+        @*<small class="d-block">2/F Insular Health Care Bldg. 167 Dela Rosa corner Legaspi Sts.,</small>
+        <small class="d-block">Legaspi Village, Makati City 1229, Metroo Manila, Philippines</small>
+        <small class="d-block">Tel. No. (632) 813-01-31 Fax: (632) 813-79-03 Toll Free 1800-10-8177857</small>
+        <small class="d-block">Http://www.insularhealthcare.com.ph</small>
+        <img src="@Html.Raw(Server.MapPath("~/Assets/reports/insular-kalinga-upper.png"))" style="height: 30px; position: absolute; right: 0; bottom: 0;" />*@
+
+    </div>
+
+</body>
+</html>

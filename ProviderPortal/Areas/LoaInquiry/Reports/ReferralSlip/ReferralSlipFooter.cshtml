@@ -1,0 +1,65 @@
+﻿@model TccProviderNetwork.Areas.LoaInquiry.Models.LoaInquiryReportsModel.LoaReport
+@using TccProviderNetwork.Helpers
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+
+    @if (HttpContext.Current.IsDebuggingEnabled == true)
+    {
+        <link href="~/Content/bootstrap.css" rel="stylesheet" />
+        <link href="~/Areas/LoaInquiry/Css/reports/loa-referral-slip.css" rel="stylesheet" />
+    }
+    else
+    {
+        <link href="@Server.MapPath("~/Content/bootstrap.css")" rel="stylesheet" />
+        <link rel="stylesheet" href="@Server.MapPath("~/Areas/LoaInquiry/Css/reports/loa-referral-slip.css")">
+    }
+
+</head>
+<body>
+    <table class="w-100">
+        <tr>
+            <td class="w-70"
+                <p class="text-left vp-0 text-body" style="font-size:10px">
+                    <b>@Model.company</b>
+                </p>
+                <p class="text-left vp-0 text-body" style="font-size:10px">
+                    @Model.address1
+                </p>
+                <p class="text-left vp-0 text-body" style="font-size:10px">
+                    @Model.address2
+                </p>
+                <p class="text-left vp-0 text-body" style="font-size:10px">
+                    Tel: +@Model.companytelephone • Fax: +@Model.companyfax • www.mihealthcare.com.ph
+                </p>
+                <p class="text-left vp-0 text-body pt-2" style="font-size:10px">
+                    This is a system generated form.
+                </p>
+            </td>
+            <td class="w-40">
+                <div class="float-right">
+                    <div class="text-center">
+                        <img style="height: 25px" src="@Html.Raw(Server.MapPath("~/Assets/Images/signature-abanto.png"))" />
+                        <div>
+                            <small>Rosita R. Abanto</small>
+                        </div>
+                        <div style="white-space: nowrap">
+                            <small>
+                                For and on behalf of MI Healthcare Inc.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

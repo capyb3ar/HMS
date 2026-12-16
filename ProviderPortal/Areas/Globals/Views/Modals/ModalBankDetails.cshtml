@@ -1,0 +1,250 @@
+﻿<div class="modal fade" id="bankDetailsModal" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 700px; max-width: 700px;">
+        <div class="modal-content">
+            <div class="modal-header header-profile loa-profile py-4">
+                <div class="row w-100">
+                    <div class="col-10">
+                        <p class="modal-title kt-font-lg text-white">
+                            Bank Details
+                        </p>
+                    </div>
+                </div>
+
+                <div class="header-tabs">
+                    <ul class="nav nav-tabs mb-0" role="tablist" id="headerTabButtons">
+                        <li class="nav-item"> <a class="nav-link active" data-toggle="tab" data-target="#tabProfile" role="tab">Bank Details</a> </li>
+                        <li class="nav-item"> <a class="nav-link" data-toggle="tab" data-target="#tabAttachments" role="tab">Bank Attachments</a> </li>
+                        <li class="nav-item"> <a class="nav-link" data-toggle="tab" data-target="#tabAuditJournal" role="tab">Audit Journal</a> </li>
+                    </ul>
+                </div>
+
+            </div>
+            <div class="modal-body p-4 mas-form">
+                <div class="tab-content">
+                    <div class="tab-pane active show" id="tabProfile" role="tabpanel">
+                        <form class="mas-form" method="post" action="/globals/global-features/save-bankt-details" id="frmUpdateBankDetails">
+
+                            <div class="row no-gutters align-items-center mb-1 mt-3">
+                                <div class="col-lg-4 col-sm-12 mb-0">
+                                    <div class="row no-gutters">
+                                        <label class="col-11 p-0 m-0">
+                                            Payment Details
+
+                                        </label>
+                                        <span class="col-1 py-0   m-0 pull-right">:</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-sm-12 mb-0 mas-required">
+                                    <div class="input-group">
+                                        <select class="form-control form-control-sm  form-control-select-sm" data-size="5" data-col-index="1" id="drpPaymentDetails" name="paymentdetails">
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="row no-gutters align-items-center mb-1 pesonet_container d-none">
+                                <div class="col-lg-4 col-sm-12 mb-0">
+                                    <div class="row no-gutters">
+                                        <label class="col-11 p-0 m-0">
+                                            Branch Code
+
+                                        </label>
+                                        <span class="col-1 py-0   m-0 pull-right">:</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-8 col-sm-12 mb-0 mas-required">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control form-control-sm" name="branchcode" id="txtBranchCode" maxlength="10" autocomplete="off" />
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="row no-gutters align-items-center mb-1">
+                                <div class="col-lg-4 col-sm-12 mb-0">
+                                    <div class="row no-gutters">
+                                        <label class="col-11 p-0 m-0 lblAccountNumber">
+                                            Account Number
+
+                                        </label>
+                                        <span class="col-1 py-0   m-0 pull-right">:</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-sm-12 mb-0">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control form-control-sm" name="accountnumber" id="txtAccountNo" autocomplete="off" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-gutters align-items-center mb-1">
+                                <div class="col-lg-4 col-sm-12 mb-0">
+                                    <div class="row no-gutters">
+                                        <label class="col-11 p-0 m-0 lblAccountName">
+                                            Account Name
+
+                                        </label>
+                                        <span class="col-1 py-0   m-0 pull-right">:</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-8 col-sm-12 mb-0">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control form-control-sm text-uppercase" name="accountname" id="txtAccountName" autocomplete="off" />
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="row no-gutters align-items-center mb-1 pesonet_container d-none">
+                                <div class="col-lg-4 col-sm-12 mb-0">
+                                    <div class="row no-gutters">
+                                        <label class="col-11 p-0 m-0">
+                                            Beneficiary Address
+
+                                        </label>
+                                        <span class="col-1 py-0   m-0 pull-right">:</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-8 col-sm-12 mb-0 mas-required">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control form-control-sm text-uppercase" name="beneficiaryaddress" id="txtBeneficiaryAddress" autocomplete="off" />
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="row no-gutters align-items-center mb-1 pesonet_container d-none">
+                                <div class="col-lg-4 col-sm-12 mb-0">
+                                    <div class="row no-gutters">
+                                        <label class="col-11 p-0 m-0">
+                                            Bank Name
+                                        </label>
+                                        <span class="col-1 py-0   m-0 pull-right">:</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-8 col-sm-12 mb-0 mas-required">
+                                    <div class="input-group">
+                                        <select class="form-control form-control-sm  form-control-select-sm" data-size="5" data-col-index="1" id="drpBankName" name="bankname">
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-gutters align-items-center mb-1 pesonet_container d-none">
+                                <div class="col-lg-4 col-sm-12 mb-0">
+                                    <div class="row no-gutters">
+                                        <label class="col-11 p-0 m-0">
+                                            Beneficiary Bank Address
+                                        </label>
+                                        <span class="col-1 py-0   m-0 pull-right">:</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-8 col-sm-12 mb-0">
+                                    <div class="input-group mas-required">
+                                        <input type="text" class="form-control form-control-sm text-uppercase" name="beneficiarybankaddress" id="txtBeneficiaryBankAddress" autocomplete="off" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-gutters align-items-center mb-1 pesonet_container d-none">
+                                <div class="col-lg-4 col-sm-12 mb-0">
+                                    <div class="row no-gutters">
+                                        <label class="col-11 p-0 m-0">
+                                            Bank Code PESONet
+                                        </label>
+                                        <span class="col-1 py-0   m-0 pull-right">:</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-8 col-sm-12 mb-0 mas-required">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control form-control-sm text-uppercase" name="bankcodepesonet" id="txtBankCodePesoNet" autocomplete="off" maxlength="10" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-gutters align-items-center mb-1 accttype_container ">
+                                <div class="col-lg-4 col-sm-12 mb-0">
+                                    <div class="row no-gutters">
+                                        <label class="col-11 p-0 m-0">
+                                            Account Type
+
+                                        </label>
+                                        <span class="col-1 py-0   m-0 pull-right">:</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-8 col-sm-12 mb-0">
+                                    <div class="input-group">
+                                        <select class="form-control bootstrap-select form-control-sm form-control-select-sm selectpicker" name="bankaccttype" id="drpBankAccountType" data-size="5">
+                                            <option value="">SELECT ACCOUNT TYPE</option>
+                                            <option value="SA">SAVINGS</option>
+                                            <option value="CA">CHECKING</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row no-gutters align-items-center mb-1 acctcurr_container ">
+                                <div class="col-lg-4 col-sm-12 mb-0">
+                                    <div class="row no-gutters">
+                                        <label class="col-11 p-0 m-0">
+                                            Account Currency
+                                        </label>
+                                        <span class="col-1 py-0   m-0 pull-right">:</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-sm-12 mb-0">
+                                    <div class="input-group">
+                                        <select class="form-control form-control-sm  form-control-select-sm" data-size="5" data-col-index="1" id="drpAccountCurrency" name="bankacctcurr">
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row no-gutters align-items-center mb-1 refno_container ">
+                                <div class="col-lg-4 col-sm-12 mb-0">
+                                    <div class="row no-gutters">
+                                        <label class="col-11 p-0 m-0">
+                                            Reference Number
+                                        </label>
+                                        <span class="col-1 py-0   m-0 pull-right">:</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-8 col-sm-12 mb-0">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control form-control-sm text-uppercase" name="referenceno" id="txtRefNo" autocomplete="off" />
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="tab-pane" id="tabAttachments" role="tabpanel">
+                        <div class="k_datatable mb-0" id="dtAttachmentList"></div>
+                    </div>
+                    <div class="tab-pane" id="tabAuditJournal" role="tabpanel">
+
+                        <div class="card">
+                         
+                            <div class="card-body pr-0">
+                                <div style="height: 300px; overflow-y: auto;">
+                                    <div id="journalList" data-html="true" class="kt-list kt-list--badge pr-4">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer py-2 justify-content-between">
+                <button type="button" id="btnCancel" data-dismiss="modal" class="btn btn-secondary btn-sm" tabindex="0">Cancel</button>
+                <button type="button" class="btn btn-brand btn-sm" id="btnUpdate" value="2"><i class="la la-edit"></i>Update (F8)</button>
+                <button type="button" class="btn btn-save btn-sm d-none" id="btnSave" value="2"><i class="la la-save"></i>Save (F8)</button>
+                <button type="button" class="btn btn-brand btn-sm d-none" id="btnAddAttachment" value="2"><i class="la la-upload"></i>Create Attachment</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+

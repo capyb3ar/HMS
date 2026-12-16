@@ -1,0 +1,89 @@
+/* ~~~~~~~~~~~~~~
+      Password
+    ~~~~~~~~~~~~~~ */
+.password {
+    position: relative;
+
+    &_checkbox:checked ~ &_toggler {
+
+        > .open {
+            display: block;
+        }
+
+        > .hide {
+            display: none;
+        }
+    }
+
+    &_checkbox ~ &_toggler {
+        > .open {
+            display: none;
+        }
+
+        > .hide {
+            display: block;
+        }
+    }
+
+    &_toggler {
+        position: absolute;
+        right: 5%;
+        top: 50%;
+        transform: translateY(-50%);
+        /*appearance: none;
+        outline: none;*/
+        display: block;
+        /*background: red;*/
+        height: 20px;
+        width: 20px;
+
+        i {
+            font-size: 1.5em;
+            color: #adb2c6;
+        }
+    }
+
+    &_input {
+        padding-right: 3em;
+    }
+}
+
+
+/* ~~~~~~~~~~~~~~
+      Ripple Effect
+    ~~~~~~~~~~~~~~ */
+.ripple {
+    width: 2px;
+    height: 2px;
+    position: absolute;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    -webkit-animation: rippleEffect 0.5s ease-in-out;
+    animation: rippleEffect 0.5s ease-in-out;
+}
+
+@-webkit-keyframes rippleEffect {
+    0% {
+        -webkit-transform: scale(1);
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        -webkit-transform: scale(var(--scale));
+        transform: scale(var(--scale));
+    }
+}
+
+@keyframes rippleEffect {
+    0% {
+        -webkit-transform: scale(1);
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        -webkit-transform: scale(var(--scale));
+        transform: scale(var(--scale));
+    }
+}

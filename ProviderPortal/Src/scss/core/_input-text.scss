@@ -1,0 +1,71 @@
+
+%form-control {
+
+}
+
+.form-control {
+    border: 1px solid $color-subtle-border;
+    box-shadow: 0 0 8px rgb(234,234,234) !important;
+}
+
+.form-control-sm {
+    font-size: 0.9rem;
+}
+
+.bootstrap-select.form-control {
+    border: none !important;
+}
+.bootstrap-select.form-control > .dropdown-toggle {
+    box-shadow: 0 0 8px rgb(234,234,234) !important;
+}
+
+.notif-text {
+    display: block;
+    text-align: center;
+    color: #a1a8c3;
+    font-size: 9.5px;
+    margin-top: 2px;
+}
+
+.input-group .btn.btn-search {
+    padding: 0.5rem 0.7rem;
+    width: 3rem !important;
+
+    i {
+        color: #fff;
+    }
+}
+
+.text-truncate {
+    white-space: nowrap;
+    width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.password {
+  position: relative; }
+  .password_checkbox:checked ~ .password_toggler > .open {
+    display: block; }
+  .password_checkbox:checked ~ .password_toggler > .hide {
+    display: none; }
+  .password_checkbox ~ .password_toggler > .open {
+    display: none; }
+  .password_checkbox ~ .password_toggler > .hide {
+    display: block; }
+  .password_toggler {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    /*appearance: none;
+        outline: none;*/
+    display: block;
+    /*background: red;*/
+    height: 20px;
+    width: 20px; }
+    .password_toggler i {
+      font-size: 1.5em;
+      color: #adb2c6; }
+  .password_input {
+    padding-right: 3em; }

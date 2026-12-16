@@ -1,0 +1,72 @@
+﻿
+<div class="py-2 px-3" id="containerMemberEligibility">
+    <div class="kt-form kt-forkt--label-right ml-2 mb-2 mt-2" id="queryMemberEligibility">
+        <div class="row align-items-start">
+            @*<div class="col-xl-12 col-md-12">
+                <div class="row align-items-center">
+                    <div class="col-md-12 pr-0 pl-1">
+                        <div class="kt-form__control">
+                            <input type="text" class="form-control search-input-custom form-control-sm form-control-select-sm w-90" placeholder="Member Name | Member ID" data-col-index="2" id="txtMemberName" autocomplete="off">
+                            <button class="btn btn-sm btn-brand" type="button" id="btnResetQuery" data-toggle="tooltip" title="" data-original-title="Clear Search Results">
+                                <span><i class="la la-refresh"></i></span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>*@
+
+
+            <div class="d-flex flex-row justify-content-between w-100 pr-2 pl-1">
+                <input type="text" class="form-control search-input-custom form-control-sm form-control-select-sm kt-font-xl" placeholder="Search for Member Name | Member ID" data-col-index="2" id="txtMemberName" autocomplete="off">
+                <button class="btn btn-sm btn-brand" type="button" id="btnResetQuery" data-toggle="tooltip" title="" data-original-title="Clear Search Results">
+                    <span><i class="la la-refresh"></i></span>
+                </button>
+            </div>
+
+            @*<div class="w-100">
+            <div class="col-12 pr-2 pl-1 w-100">
+                <div class="input-group input-group-sm">
+                    <input type="text" class="form-control search-input-custom form-control-sm form-control-select-sm w-90" placeholder="Member Name | Member ID" data-col-index="2" id="txtMemberName" autocomplete="off">
+                    <div class="input-group-append">
+                        <button class="btn btn-sm btn-brand" type="button" id="btnResetQuery" data-toggle="tooltip" title="" data-original-title="Clear Search Results">
+                            <span><i class="la la-refresh"></i></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>*@
+        </div>
+    </div>
+    <div class="kt-portlet">
+
+        <label class="d-none" id="labelIsDashboardAlreadyReloaded">@Session["isDashboardAlreadyReloaded"]</label>
+
+        @if (Convert.ToInt32(Session["isDashboardAlreadyReloaded"]) == 0)
+        {
+            <div class="dashboard-landing text-center pt-5" id="containerWelcome">
+                <img class="cursor-pointer" id="imgSearch" style="width:250px" src="~/Assets/Images/dashboard-search.png" />
+                <p class="dashboard-landing-header">Welcome to MI Healthcare Provider Network Web Portal</p>
+                <p class="dashboard-landing-subheader">Use the search box to look for a Member and to request for an LOA</p>
+            </div>
+            <div class="kt-portlet__body kt-portlet__body--fit h-25 d-none" id="containerTable">
+                <div class="kt_datatable" id="dtMemberEligibility"></div>
+            </div>
+        }
+        else
+        {
+            <div class="kt-portlet__body kt-portlet__body--fit h-25" id="containerTable">
+                <div class="kt_datatable" id="dtMemberEligibility"></div>
+            </div>
+
+        }
+    </div>
+</div>
+
+
+
+@Html.Partial("~/Areas/Home/Views/Dashboard/Modals/ModalCreateUpdateTodo.cshtml")
+@Html.Partial("~/Areas/Home/Views/Dashboard/Modals/ModalCreateUpdateAnnouncement.cshtml")
+@Html.Partial("~/Areas/Home/Views/Dashboard/Modals/ModalViewAllAnnouncement.cshtml")
+
+

@@ -1,0 +1,67 @@
+﻿
+<div class="modal fade formModal" id="createRequestLoaModalAttachments" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header py-2">
+                <p class="modal-title kt-font-lg">
+                    Upload Attachments
+                </p>
+            </div>
+
+            <form class="mas-form" method="post" action="/alarmcenter/loa/save-attachment" id="frmAttachFile">
+                <div class="modal-body">
+
+                    <div class="row no-gutters align-items-center mb-3">
+                        <div class="col-lg-4 col-sm-12 mb-0">
+                            <div class="row no-gutters">
+                                <label class="col-9 p-0 m-0">
+                                    Image Category
+                                </label>
+                                <span class="col-2 py-0 pl-4 m-0 pull-right">:</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8 col-sm-12 pl-2 mb-0 mas-required">
+                            <select name="attachmenttype" class="form-control bootstrap-select form-control-sm form-control-select-sm selectpicker" id="drpAttachmentType" data-size="5">
+                                <option value="0">Attachment Type</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="kt-portlet kt-profile mb-0  text-center">
+                        <div class="kt-profile__content kt-separator--border-dashed" style="cursor: pointer; border: 3px dashed #03A8A4; border-radius: 10px !important;">
+                            <div class="col-md-12">
+                                <div class="custom-dropzone" id="formUploadRequestLOA" style="width:100%;" enctype="multipart/form-data">
+                                    <div class="dropzone-msg dz-message needsclick">
+                                        <i class="fa fa-image fa-4x kt-font-brand"></i>
+                                        <h4 class="dropzone-msg-title" style="color: #03A8A4;">
+                                            Drag you file here or click to browse
+                                        </h4>
+                                        <span class="dropzone-msg-desc">Only JPEG and PNG files are allowed for upload.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+            </form>
+
+            <div class="modal-footer py-2 d-flex justify-content-between align-items-center">
+                <div>
+                    <button type="submit" id="btnUploadAttachmentCancel" class="btn btn-sm bg-secondary px-4"> Cancel</button>
+                </div>
+                <div>
+                    <button type="submit" id="btnUploadAttachment" class="btn btn-sm btn-save px-4"> Upload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+

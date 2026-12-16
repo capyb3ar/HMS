@@ -1,0 +1,134 @@
+﻿.page-footer {
+    position: fixed;
+    padding: $footer-padding-y 25px;
+    bottom: 0;
+    // width: calc(100% - 260px);
+    width: 100%;
+    padding-right: $aside-width + 25px;
+    box-shadow: 0px 0px 40px 0px rgba(82, 63, 105, 0.23);
+    transition: all 0.3s ease;
+    max-width: 100%;
+
+    .button_container {
+        // height: $footer-btn-height;
+
+        width: 100%;
+        // background-color: green;
+
+        &.button_container_left {
+            margin-right: auto;
+
+            > :not(:first-child) {
+                margin-left: 1rem;
+            }
+
+        }
+
+        &.button_container_right {
+            margin-left: auto;
+            text-align: right;
+
+            > :not(:last-child) {
+                margin-right: 1rem;
+            }
+        }
+
+     
+
+        .btn.btn-icon {
+            height:$footer-btn-height;
+            width: $footer-btn-height;
+        }
+    }
+
+   
+
+}
+
+.k-aside--minimize-hover,
+.k-aside--minimize {
+    .page-footer {
+        padding-right: $aside-min-width + 25px;
+    }
+
+    .fab-button {
+        right: $aside-min-width + 25px;
+  
+    }
+}
+
+@mixin page-container {
+
+
+
+    .page__slide_header {
+        color: $color-page-slide-header;
+        background: $bg-page-slide-header;
+        background: $bg-page-slide-header;
+        padding: 1rem 1.25rem;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .page__member_info {
+        text-shadow: $page-member-info-shadow;
+        max-width: 50%;
+    }
+
+    .page__member-status {
+        display: flex;
+        align-items: center;
+
+        > :last-child {
+            margin-left: 10px;
+        }
+    }
+}
+
+
+
+.page__slide_container {
+    user-select: text !important;
+
+    .page__slide {
+        padding: 18px 26px 3.5em;
+        // transition: all 100ms ease;
+        &:focus {
+            outline: none;
+        }
+
+        margin-bottom: $footer-btn-height + ($footer-padding-y * 2);
+    }
+
+    .k-portlet {
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-flex: 1;
+        -ms-flex-positive: 1;
+        flex-grow: 1;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        -webkit-box-shadow: 0px 0px 13px 0px rgba(82, 63, 105, 0.05);
+        box-shadow: 0px 0px 13px 0px rgba(82, 63, 105, 0.05);
+        background-color: #fff;
+        margin-bottom: 0;
+        overflow: hidden;
+
+        @include page-container;
+    }
+}
+
+
+.page__slide_loader {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: calc(100vw - 260px);
+    height: 100vh;
+    // background-color: #ff0;
+    z-index: 5;
+    cursor: wait;
+}

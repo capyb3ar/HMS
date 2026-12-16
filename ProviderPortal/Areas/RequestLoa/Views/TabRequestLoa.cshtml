@@ -1,0 +1,96 @@
+﻿<div class="py-2 px-3" id="containerRequestLoa">
+    <div class="kt-form kt-forkt--label-right ml-2 mb-2 mt-2" id="queryRequestLoaLedger">
+        <div class="row align-items-start">
+            <div class="col-xl-12 col-md-12">
+                <div class="row align-items-center">
+                    @*<div class="col-md-2 pl-1 pr-0">
+            <div class="row no-gutters align-items-center">
+                <input style="height:30px" type="text" class="form-control form-control-sm" placeholder="Member Name" id="txtMemberName">
+            </div>
+        </div>*@
+
+                    <div class=" col-lg-2 kt-margin-b-20-tablet-and-mobile to-extend pr-0" id="_QuickSearchAcctMembers">
+                            <div class="kt-input-icon kt-input-icon--left">
+                                <input type="text" class="form-control form-control-sm  kt-input search-input-custom bg-white text-uppercase " placeholder="Member Name" data-col-index="1" id="txtSearchAcctMember" tabindex="0" name="retailmember" autocomplete="off">
+                                <button type="button" class="kt-input-icon__icon kt-input-icon__icon--right cursor-pointer btn btn-sm btn-icon bg-readonly btn-secondary d-none" id="btnResetSearchMember">
+                                    <span><i class="la la-close text-danger"></i></span>
+                                </button>
+                                <span class="kt-input-icon__icon kt-input-icon__icon--left">
+                                    <span><i class="la la-search"></i></span>
+                                </span>
+                            </div>
+                            <input type="hidden" name="membercode" value="0" id="txtMemberCode" />
+                            <input type="hidden" name="memberno" value="" id="txtMemberNo" />
+                    </div>
+                    <div class=" col-lg-2 kt-margin-b-20-tablet-and-mobile to-extend pr-2" id="_QuickSearchAccounts">
+                        <div class="">
+                            <div class="kt-input-icon kt-input-icon--left">
+                                <input type="text" class="form-control form-control-sm  kt-input search-input-custom bg-white text-uppercase" placeholder="Account Name" data-col-index="1" id="txtAccountName" tabindex="0" name="accountname" autocomplete="off">
+                                <button type="button" class="kt-input-icon__icon kt-input-icon__icon--right cursor-pointer btn btn-sm btn-icon bg-readonly btn-secondary d-none" id="btnResetSearchAccount">
+                                    <span><i class="la la-close text-danger"></i></span>
+                                </button>
+                                <span class="kt-input-icon__icon kt-input-icon__icon--left">
+                                    <span><i class="la la-search"></i></span>
+                                </span>
+                            </div>
+                            <input type="hidden" value="0" id="txtHCompCode" />
+                        </div>
+                    </div>
+                    @*<div class="col-md-2 pl-0 pr-0 pl-1">
+            <div class="row no-gutters align-items-center">
+                <input style="height:30px" type="text" class="form-control form-control-sm" placeholder="Account Name" id="txtAccountName">
+            </div>
+        </div>*@
+                    <div class="col-md-4 mt-2 mt-md-0 pr-2 pl-1">
+                        <div class="input-group date" id="dateSubmitted">
+                            <input style="height:30px" type="text" class="form-control form-control-sm datepicker" placeholder="Request Date From" id="dateRequestFrom">
+                            <div class="input-group-append">
+                                <span class="input-group-text"> <i class="la la-calendar"></i> </span>
+                            </div>
+                            <input style="height:30px" type="text" class="form-control form-control-sm datepicker" placeholder="Request Date To" id="dateRequestTo">
+                        </div>
+                    </div>
+                    <div class="col-md-2 pr-0 pl-1">
+                        <div class="row no-gutters align-items-center">
+                            <select class="form-control form-control-sm form-control-select-sm bootstrap-select selectpicker" data-size="5" id="drpLoaStatus">
+                            </select>
+                        </div>
+                    </div>
+                    @*<div class="col-md-3 pr-0 pl-0">
+            <div class="row no-gutters align-items-center">
+                <select class="form-control form-control-sm form-control-select-sm bootstrap-select selectpicker" data-size="5"  id="drpMemberStatus">
+                </select>
+            </div>
+        </div>*@
+
+                    <div class=" col-lg-2 mt-xl-0 mt-lg-1 kt-margin-b-20-tablet-and-mobile" id="ledgerActionsGroup">
+                        <div class="d-flex align-items-center justify-content-end">
+                            @*<div class="kt-form__group kt-form__group--inline" data-toggle="tooltip" data-placement="top" data-trigger="hover" title="Advance Query (F9 for shortcut key)">
+                    <button class="btn btn-sm text-nowrap collapsed btn-brand dropdown-toggle  px-1 pr-2" type="button" data-toggle="collapse" data-target="#advancedQueryContainer" aria-expanded="false" id="btnAdvanceQuery">
+                        <span><i class="la la-search"></i></span>
+                    </button>
+                </div>*@
+                            <div class="kt-form__group kt-form__group--inline ml-1">
+                                <button class="btn btn-sm btn-brand" type="button" id="btnResetQuery" data-toggle="tooltip" title="" data-original-title="Clear Search Results">
+                                    <span><i class="la la-refresh"></i></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="kt-portlet">
+     
+        <div class="kt-portlet__body kt-portlet__body--fit h-25">
+            <div class="kt_datatable" id="dtRequestLoa"></div>
+        </div>
+    </div>
+
+</div>
+
+
+
+

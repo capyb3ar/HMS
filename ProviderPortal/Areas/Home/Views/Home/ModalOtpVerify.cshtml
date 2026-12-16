@@ -1,0 +1,50 @@
+﻿<style>
+    .btn.btn-save2 {
+        color: #ffffff;
+        background-color: #C5251C;
+        border-color: #C5251C;
+        padding-left: 12px;
+    }
+
+        .btn.btn-save2:hover:not(:disabled),
+        .btn.btn-save2:focus {
+            color: #ffffff;
+        background-color: #c5524b !important;
+        border-color: #c5524b !important;
+        }
+
+</style>
+
+<div class="modal fade" role="dialog" id="modalVerifyOTP" data-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-body p-5">
+                <form id="formVerifyOTP">
+                    <div class="row no-gutters">
+                        <div class="col-md-12">
+                            <h3 class="mb-1 k-font-brand k-font-bolder" style="color: #026642;"> Verify OTP</h3>
+                            <p class="text-dark" id="labelVerify">Please enter the OTP sent to your email to continue logging in.</p>
+                        </div>
+                    </div>
+                    <div class="row no-gutters mt-2">
+                        <div class="col-md-12 input-parent">
+                            <input id="txtOTP" name="otpdigits" type="text" required placeholder="______" class="form-control form-control-lg text-center otp-input"
+                                   autocomplete="off" maxlength="6" style="letter-spacing: 5px;" />
+                        </div>
+                    </div>
+                    <small class="text-muted text-center my-3 d-block">
+                        Didn't receive an OTP? &nbsp;
+                        <span id="btnResendOtp" class="k-font-brand k-font-bold cursor-pointer" style="font-weight: bold; cursor: pointer; color: #026642;">Click here to Resend</span>
+                        <span id="lblTimerResendOtp" class="text-muted" style="display:none">
+                            Please wait for 30s
+                        </span>
+                    </small>
+                    <div class="d-flex flex-row mt-4 justify-content-between">
+                        <button id="btnCancel" type="button" class="btn btn-outline-secondary px-5">Cancel</button>
+                        <button id="btnSubmitOTP" type="button" class="btn btn-brand px-5">Proceed</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

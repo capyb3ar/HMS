@@ -1,0 +1,32 @@
+﻿.page__slide_container {
+    input[type="text"] {
+        background: $input-text-bg;
+        border: $input-text-border;
+        text-align: $input-text-align;
+        font-weight: $input-text-font-weight;
+    }
+
+    .first-column input[type="text"] {
+        text-align: $input-text-first-column-align;
+    }
+
+    .row-label-field {
+        border-bottom: $row-label-field-border;
+    }
+
+    .last-column {
+        .row.row-label-field > :nth-child(2) {
+            padding-right: 0;
+        }
+    }
+
+    .nav-pills.nav-pills {
+        .nav-item {
+            width: 20%;
+
+            .nav-link {
+                width: 100%;
+            }
+        }
+    }
+}

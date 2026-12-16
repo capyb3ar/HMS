@@ -1,0 +1,81 @@
+﻿
+.badge.badge-no,
+.kt-badge.kt-badge-no {
+    color: #ffffff !important;
+    background: $color-danger !important;
+    width: 40px !important;
+}
+.badge.badge-yes,
+.kt-badge.kt-badge-yes {
+    color: #ffffff !important;
+    background: $color-success !important;
+    width: 40px !important;
+}
+
+.badge.badge-indigo,
+.kt-badge.kt-badge-indigo {
+    color: #ffffff !important;
+    background: $indigo-brand !important;
+}
+.badge.badge-teal,
+.kt-badge.kt-badge-teal {
+    color: #ffffff !important;
+    background: $teal-brand !important;
+}
+
+.badge.badge-maroon,
+.kt-badge.kt-badge-maroon {
+    color: #ffffff !important;
+    background: $maroon-brand !important;
+}
+.badge.badge-purple,
+.kt-badge.kt-badge-purple {
+    color: #ffffff !important;
+    background: #b67ede !important;
+}
+.badge.badge-pink,
+.kt-badge.kt-badge-pink {
+    color: #ffffff !important;
+    background: #f18bb7 !important;
+}
+
+.badge.badge-lightblue,
+.kt-badge.kt-badge-lightblue {
+    color: #424b53 !important;
+    background: #6fd2ed !important;
+}
+
+.badge.badge-letter,
+.kt-badge.kt-badge-letter {
+    width: 30px !important;
+}
+
+.badge.badge-letter,
+.kt-badge.kt-badge-letter {
+    width: 25px !important;
+    font-weight: 600;
+}
+
+
+.badge-group {
+    display: flex;
+}
+
+.badge-group > .badge:not(:last-child) {
+    /* padding: 0; */
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.badge-group > .badge:not(:first-child) {
+    /* padding: 0; */
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+
+.alert.alert-brand-light {
+    background: #f9fcff;
+    border: 1px solid #f9fcff;
+    color: #44515c;
+}
