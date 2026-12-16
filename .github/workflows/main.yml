@@ -1,24 +1,33 @@
 name: HMS-PROD
 
 on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
-  workflow_dispatch:   # lets you run it manually from the Actions tab
+  workflow_dispatch:   # manual lang muna, para hindi aksidenteng ma-stop ang production
 
 jobs:
-  build:
+  stop-iis-sites:
     runs-on: [self-hosted, windows, x64]
 
     steps:
-      - name: Check out code
-        uses: actions/checkout@v4
-
-      - name: Show environment info
-        shell: pwsh
+      - name: Stop IIS sites
+        shell: powershell
         run: |
-          Write-Host "Runner: $env:RUNNER_NAME"
-          Write-Host "OS: $env:RUNNER_OS"
-          Get-Location
-          Get-ChildItem
+          Import-Module WebAdministration
+
+          $sites = @("HMSWebkitAPI", "ProviderPortal")
+
+          foreach ($name in $sites) {
+            $site = Get-Website -Name $name
+            if (-not $site) {
+              Write-Error "Site '$name' not found in IIS"
+              exit 1
+            }
+            if ($site.State -eq "Stopped") {
+              Write-Host "$name is already stopped"
+            } else {
+              Stop-Website -Name $name
+              Write-Host "Stopped $name"
+            }
+          }
+
+          Get-Website | Where-Object { $sites -contains $_.Name } |
+            Select-Object Name, State | Format-Table
