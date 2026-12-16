@@ -1,0 +1,19 @@
+name: Test runner
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check
+        shell: cmd
+        run: |
+          whoami
+          hostname
+          where msbuild
+          where nuget
